@@ -34,10 +34,19 @@ extension XCTestCase {
         // Inside the app's folder, the browser's back button is named for the location above it (a phone), or
         // the folder's name is the title's menu (a tablet, whose back button is the browser's history).
         let inFolder = app.buttons.matching(NSPredicate(format: "(identifier == 'BackButton' AND label BEGINSWITH 'On My') OR label BEGINSWITH 'EditinPDF, Actions Menu'")).firstMatch
+        // A cell can be listed with part of it off the screen (the last row, once the folder holds enough
+        // documents): a tap at its middle then lands on the screen's edge and opens nothing. It is tapped
+        // only once all of it shows, away from the edges.
+        let screen = app.windows.firstMatch.frame.insetBy(dx: 0, dy: 40)
         var drags = 0
         for _ in 0..<24 {
-            if cell.waitForExistence(timeout: 2) { break }
-            if inFolder.exists {
+            if cell.waitForExistence(timeout: 2), cell.isHittable, screen.contains(cell.frame) { break }
+            if cell.exists {
+                // Listed but not all on the screen: the list is dragged to bring it up (or down) into view.
+                let (from, to): (CGFloat, CGFloat) = cell.frame.midY > screen.midY ? (0.85, 0.55) : (0.55, 0.85)
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: to)))
+            } else if inFolder.exists {
                 // In the folder, but the file is further down than the browser's half-height sheet
                 // shows (the folder fills up with the documents earlier tests and walks left there).
                 // The sheet is in the lower part of the screen: the drag scrolls its list, down first,

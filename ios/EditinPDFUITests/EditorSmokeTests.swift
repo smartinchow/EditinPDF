@@ -390,7 +390,7 @@ final class EditorSmokeTests: XCTestCase {
         textBox.tap()
         let editor = app.textViews["inlineTextEditor"]
         let at = pagePoint(CGPoint(x: 100, y: 150), pageWidth: 612, in: app)
-        try typeTextBox("Hello\nWorld", at: at, endingAt: pagePoint(CGPoint(x: 400, y: 500), pageWidth: 612, in: app), in: app)
+        try typeTextBox("Hello\nWorld", at: at, endingAt: awayFromTheBox(in: app), in: app)
         XCTAssertTrue(try isInked(around: pagePoint(CGPoint(x: 112, y: 176), pageWidth: 612, in: app).screenPoint, in: app),
                       "no second line")
         attach(app, "textbox-note")
@@ -450,7 +450,9 @@ final class EditorSmokeTests: XCTestCase {
         XCTAssertTrue(larger.waitForExistence(timeout: 5), "the box did not take the keyboard back")
         XCTAssertTrue(editor.exists)
         attach(app, "textbox-format-bar")
-        pagePoint(CGPoint(x: 400, y: 500), pageWidth: 612, in: app).tap()
+        let away = awayFromTheBox(in: app)
+        expectAboveTheKeyboard(away, in: app)
+        away.tap()
         XCTAssertTrue(editor.waitForNonExistence(timeout: 5), "the box stayed")
         XCTAssertTrue(app.buttons["undoButton"].waitForEnabled(timeout: 5), "the text was not added")
         sleep(1)
@@ -482,6 +484,7 @@ final class EditorSmokeTests: XCTestCase {
         let area = editor.frame.insetBy(dx: -20, dy: -20)
         let typed = try XCTUnwrap(try darkBox(in: area, of: app), "nothing typed shows")
         attach(app, "textbox-typing")
+        expectAboveTheKeyboard(end, in: app)
         end.tap()
         XCTAssertTrue(editor.waitForNonExistence(timeout: 5), "the box stayed")
         XCTAssertTrue(app.buttons["undoButton"].waitForEnabled(timeout: 5), "the text was not added")
@@ -1262,6 +1265,29 @@ final class EditorSmokeTests: XCTestCase {
     /// about 79 from its top): where a drag across it starts and ends.
     private func textLine(in app: XCUIApplication, page: XCUIElement) -> (start: XCUICoordinate, end: XCUICoordinate) {
         (pagePoint(CGPoint(x: 74, y: 79), pageWidth: 612, in: app), pagePoint(CGPoint(x: 125, y: 79), pageWidth: 612, in: app))
+    }
+
+    /// A blank spot on `sample.pdf`'s first page, away from the boxes the tests type, that a tap adds the
+    /// box being typed from. High enough on the page to be above the keyboard and its format bar on every
+    /// device: lower down (400, 500, say) is under them on a 13-inch iPad, where the tap types a letter
+    /// (a "K") into the box instead and the box stays.
+    private func awayFromTheBox(in app: XCUIApplication) -> XCUICoordinate {
+        pagePoint(CGPoint(x: 400, y: 300), pageWidth: 612, in: app)
+    }
+
+    /// Fails when `point` is under the keyboard or the format bar over it, where a tap would land on a key
+    /// or the bar, not on the page.
+    private func expectAboveTheKeyboard(_ point: XCUICoordinate, in app: XCUIApplication,
+                                        file: StaticString = #filePath, line: UInt = #line) {
+        let y = point.screenPoint.y
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists {
+            XCTAssertLessThan(y, keyboard.frame.minY, "the tap is on the keyboard, not the page", file: file, line: line)
+        }
+        let bar = app.buttons["formatLargerButton"]
+        if bar.exists {
+            XCTAssertLessThan(y, bar.frame.minY - 8, "the tap is on the format bar, not the page", file: file, line: line)
+        }
     }
 
     /// Where `point` (PDF points on the first page, `pageWidth` wide, at the top of the document) is on
