@@ -78,7 +78,8 @@ jobs:
               ;;
           esac
 
-      # The simulator is whatever the runner image has: the first available iPhone on the newest iOS runtime.
+      # The simulator is whatever the runner image has: the first available iPhone on the newest iOS runtime,
+      # passing over runtimes scripts/pick-simulator.sh skips while another one has an iPhone.
       # No device name is written down (the iOS 27 image has no "iPhone 17 Pro"). Picked before the slow
       # steps, so that a runner without an iPhone simulator fails now and not after the Rust build. The UDID
       # is exported as SIMULATOR_UDID for the steps that follow.

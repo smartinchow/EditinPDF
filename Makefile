@@ -15,9 +15,9 @@ XCFLAGS   ?= -quiet
 XCODEBUILD = xcodebuild $(XCFLAGS) -project $(SCHEME).xcodeproj -scheme $(SCHEME)
 # Where `make test` leaves its result bundle, relative to $(IOS) (git-ignored; `open` it in Xcode).
 RESULT    := build/$(SCHEME).xcresult
-# The simulator `make test` runs on: the first available iPhone on the newest iOS runtime that is installed
-# (scripts/pick-simulator.sh). Pin one with `make test SIM_UDID=<udid>`; `xcrun simctl list devices available`
-# lists them.
+# The simulator `make test` runs on: the first available iPhone on the newest iOS runtime that is installed,
+# passing over runtimes the script skips (scripts/pick-simulator.sh). Pin one with `make test SIM_UDID=<udid>`;
+# `xcrun simctl list devices available` lists them.
 SIM_UDID  ?=
 TAG       ?=
 

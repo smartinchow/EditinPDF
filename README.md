@@ -146,7 +146,7 @@ output, not committed: run `make xcframework` again after changing anything in `
 | `make xcframework` | Builds the Rust core for device, simulator and macOS, generates the Swift bindings, assembles the XCFramework |
 | `make project` | Generates `ios/EditinPDF.xcodeproj` from `ios/project.yml` |
 | `make ios` | Builds the app for the simulator |
-| `make test` | `cargo test`, the Swift package's tests, then the app's unit and UI tests on a simulator: the first iPhone on the newest iOS runtime installed (pin one with `SIM_UDID=<udid>`). The result bundle is `ios/build/EditinPDF.xcresult` |
+| `make test` | `cargo test`, the Swift package's tests, then the app's unit and UI tests on a simulator: the first iPhone on the newest iOS runtime installed, passing over runtimes whose document browser cannot list the app's folder, see `scripts/pick-simulator.sh` (pin one with `SIM_UDID=<udid>`). The result bundle is `ios/build/EditinPDF.xcresult` |
 | `make release-check` | Builds Release for the simulator and fails if the app contains any PDF (the UI tests' sample documents are Debug-only) |
 | `make update-upstream TAG=v0.8.0` | Moves the engine to a newer PdfCraft release and re-runs the bridge tests |
 | `make clean` | Removes the build output |
