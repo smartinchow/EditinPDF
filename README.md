@@ -78,6 +78,10 @@ On iPhone and iPad (iOS 17 and later; tested on the iOS 26.5 and 27.1 simulators
 - **Save As…** from the More menu: the document with all its changes, saved in the folder and under the name you
   choose (the name offered is the document's, with " copy"). The original file stays as it was, and the document
   stays open with its changes unsaved. A copy of a password-protected document keeps its password.
+- **Share** from the More menu: a PDF of the document as it is on screen, unsaved changes included, through the
+  share sheet. Nothing is saved to the original, and a password-protected document keeps its password.
+- **Print** from the More menu: the document as it is on screen, with its marks and filled-in fields. A document
+  whose security settings forbid printing says so.
 - **Send Feedback** from the More menu: an email to info@consultin.ai, ready to write, that names the app's
   version, the system and the device model, and nothing of your documents. Your own mail app sends it (where none is
   set up, the app shows the address to copy); EditinPDF itself sends nothing.
