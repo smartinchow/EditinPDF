@@ -38,3 +38,5 @@ nav { align-items: center; }
 nav .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); margin-right: auto; }
 nav .brand img { border-radius: 6px; }
 .hero-logo { display: block; margin: 0 0 20px; border-radius: 25px; box-shadow: 0 6px 24px rgba(47, 106, 230, 0.25); }
+.store { display: inline-block; padding: 12px 22px; border-radius: 12px; background: #2f6ae6; color: #ffffff; font-weight: 600; text-decoration: none; }
+.store:hover { background: #2457c4; }
