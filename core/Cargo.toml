@@ -16,8 +16,10 @@ uniffi = "0.32"
 thiserror = "2"
 serde_json = "1"
 
-# The PdfCraft engine, from the pinned submodule. Never edited here.
-pdfcraft-engine = { path = "../upstream/pdfcraft/crates/engine" }
+# The PdfCraft engine, from the pinned submodule. Never edited there. Its `engine` crate alone is a
+# patched copy, which uses the submodule's other crates (vendor/pdfcraft-engine/PATCH.md).
+pdfcraft-engine = { path = "vendor/pdfcraft-engine" }
+pdfcraft-fonts = { path = "../upstream/pdfcraft/crates/fonts" }
 pdfcraft-render = { path = "../upstream/pdfcraft/crates/render" }
 pdfcraft-annot = { path = "../upstream/pdfcraft/crates/annot" }
 pdfcraft-cos = { path = "../upstream/pdfcraft/crates/cos" }

@@ -25,6 +25,9 @@ pdfcraft-organize = { workspace = true }
 # comments of a multiple delete are (`Edit::DeleteAnnotations`).
 pdfcraft-cos = { workspace = true }
 pdfcraft-annot = { workspace = true }
+# Read by `drawing`, which redraws the text the engine's standard font has no letters for.
+pdfcraft-forms = { workspace = true }
+pdfcraft-fonts = { workspace = true }
 
 [lints.clippy]
 unwrap_used = "deny"

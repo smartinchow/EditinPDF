@@ -20,6 +20,8 @@
 //!   a page's text. They do not bound the time a search takes: reading each page's text is the
 //!   engine's work, which grows with the page and the document. [`search_hit_limit`] hands the first
 //!   to the apps, which cannot read a Rust constant.
+//! - [`TextDrawer`], [`set_text_drawer`], [`TextDrawing`], [`TextLayout`], [`TextSide`], [`DrawnText`]:
+//!   how the apps draw the text the engine's standard font has no letters for.
 //! - [`blank_document`]: a new one-page PDF, for starting a document from nothing.
 //! - [`max_text_chars`]: the most characters the text of a comment, a text box or a document
 //!   information entry may have, for the apps to hold their editors to.
@@ -45,6 +47,7 @@ uniffi::setup_scaffolding!();
 
 mod annotations;
 mod document;
+mod drawing;
 mod edit;
 mod error;
 mod forms;
@@ -56,6 +59,7 @@ mod types;
 
 pub use annotations::{AnnotationDate, AnnotationInfo, AnnotationKind};
 pub use document::PdfDocument;
+pub use drawing::{DrawnText, TextDrawer, TextDrawing, TextLayout, TextSide, set_text_drawer};
 pub use edit::*;
 pub use error::*;
 pub use forms::{ChoiceOption, FormField, FormFieldKind, FormWidget};

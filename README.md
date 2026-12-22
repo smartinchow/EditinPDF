@@ -64,7 +64,7 @@ On iPhone and iPad (iOS 17 and later; tested on the iOS 26.5 and 27.1 simulators
   - **Shapes and arrows**: rectangle, oval, line and arrow, with an optional fill for rectangles and ovals.
   - **Text boxes** and **notes**: type on the page, or leave a sticky note. While you type in a text box, a bar
     over the keyboard sets its text size and colour, a background and a border; Select's **Format** changes them
-    later.
+    later. Any language can be typed, and emoji, here and in form fields.
   - **Select, move, edit and delete** marks and notes. The **eraser** deletes whole marks it touches.
   - **Comments**: Select's **Comment** writes a comment on any mark (a highlight, a drawing, a shape, a
     signature); a note's and a text box's text are their comments. The **Comments list** shows every comment by
@@ -107,11 +107,9 @@ The More menu's Licenses item shows `docs/THIRD-PARTY-NOTICES.md`, which is bund
   so it loses what other PDF apps may have set on it (its pop-up, its name and creation date, its alignment and
   opacity) and is drawn over other marks. A text box with replies, or whose text is all rich text, or a callout,
   can only change its colour and border.
-- Text outside the Latin alphabet (Greek, Cyrillic, Chinese, Japanese, Korean, emoji and the like) typed in a text
-  box shows on the page as "?": the engine draws text boxes in a standard font that has only Western European
-  letters. The text itself is kept as typed (the Comments list shows it). A form field is drawn the same way,
-  unless the form brings a font for such text, as many Japanese forms do (even then, not emoji); its value is kept
-  as typed, and the file asks other PDF apps to draw the field again.
+- The fonts for text outside the Latin alphabet in text boxes and form fields are the system's, embedded in the
+  file, so every PDF app shows it. An app that draws a form field again itself (the file asks for that) may not
+  have such a font. A text box written as "?" by EditinPDF 1.0 is drawn properly once its text or colour is changed.
 - The iOS 27 SDK marks `ReferenceFileDocument` and the `DocumentGroup` initializer the app uses as deprecated, in
   favour of a `Document` protocol that needs iOS 27. The app supports iOS 17, so it keeps them. The build prints
   no warning for this today; the switch comes when the minimum moves to iOS 27.
@@ -166,6 +164,8 @@ core/                    Rust workspace
   uniffi-bindgen/        the binding generator, run by core/scripts/build-xcframework.sh
   scripts/               build-xcframework.sh: device, simulator and macOS libraries -> Swift bindings -> XCFramework
   vendor/num_threads/    a patched copy of one dependency that does not compile for iOS (docs/adr/0001)
+  vendor/pdfcraft-engine/  the engine's session crate with one added method (its PATCH.md); its other crates are
+                         the submodule's
 ios/
   project.yml            XcodeGen spec; EditinPDF.xcodeproj is generated from it and committed
   Config/Base.xcconfig   bundle identifier and version numbers
@@ -209,7 +209,9 @@ source and regenerate: `ios/EditinPDF.xcodeproj` from `ios/project.yml` (`make p
 Swift bindings from the Rust API (`make xcframework`; not committed).
 
 The engine lives in `upstream/pdfcraft/` and is never edited here: a change it needs goes into the bridge in
-`core/`, or upstream. To move to a newer release:
+`core/`, or upstream. The one exception is a copy of its `engine` crate in `core/vendor/pdfcraft-engine/`, with one
+method added; `PATCH.md` there says why, and how to bring it to a new release, which comes first. To move to a newer
+release:
 
 ```sh
 make update-upstream TAG=v0.8.0    # fetches tags, checks the release out, re-runs the Rust tests

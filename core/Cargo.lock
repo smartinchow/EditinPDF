@@ -938,6 +938,8 @@ dependencies = [
  "pdfcraft-annot",
  "pdfcraft-cos",
  "pdfcraft-engine",
+ "pdfcraft-fonts",
+ "pdfcraft-forms",
  "pdfcraft-organize",
  "pdfcraft-render",
  "thiserror",

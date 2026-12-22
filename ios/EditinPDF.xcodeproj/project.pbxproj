@@ -58,6 +58,7 @@
 		598572F736C3CDCA76BCAC21 /* SavingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713BD6ED323F0526C35B0622 /* SavingTests.swift */; };
 		5C271800344A74DAFBBA7230 /* PageHighlightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6CAE86E013F8BABA74F078C /* PageHighlightsTests.swift */; };
 		5D041DBDA99D7727C8628675 /* EditFailure.swift in Sources */ = {isa = PBXBuildFile; fileRef = 872B29FBFB80D8E673D90592 /* EditFailure.swift */; };
+		5D931F9369B1949B53D53E47 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 58347A5FF2B814365E9FABE4 /* Localizable.xcstrings */; };
 		5ECE09DE3CACE1A48A5F2CC5 /* AnnotationSelectInteraction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 703DFFB97B540DD9AE12CCDA /* AnnotationSelectInteraction.swift */; };
 		65BA02F725EB13AA04424643 /* PageOverlayViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E214CEFD25FB448BA6DFA4AF /* PageOverlayViewTests.swift */; };
 		65D4A36D8B983C778A07D9BC /* locked.pdf in Resources */ = {isa = PBXBuildFile; fileRef = D4609F6D4F4B173E62DB40D3 /* locked.pdf */; };
@@ -225,6 +226,7 @@
 		5381AF84FDD67972CC727B80 /* InkCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InkCaptureView.swift; sourceTree = "<group>"; };
 		55386F5B7962E3835C6FF4FB /* EraserInteraction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraserInteraction.swift; sourceTree = "<group>"; };
 		55F9390D1B6826E2C418D6DD /* ShapeGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapeGeometry.swift; sourceTree = "<group>"; };
+		58347A5FF2B814365E9FABE4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		5890ABDC3D59A1CB8A126264 /* TileMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileMathTests.swift; sourceTree = "<group>"; };
 		5B7AC6B84267DB9ACC157CB9 /* SelectionHandleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionHandleView.swift; sourceTree = "<group>"; };
 		5BFFAF72EA07501ED96716E1 /* restricted-form.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "restricted-form.pdf"; sourceTree = "<group>"; };
@@ -396,6 +398,7 @@
 			children = (
 				44E738701F4B16620DE59671 /* Assets.xcassets */,
 				EAAEE4C82EB6DB705E009F1A /* Info.plist */,
+				58347A5FF2B814365E9FABE4 /* Localizable.xcstrings */,
 				3500467DC03F43FB29B6909E /* App */,
 				8B4DE4040EDF9C3E797266F1 /* Document */,
 				CBBA42FE746487A44917515C /* Forms */,
@@ -748,6 +751,7 @@
 			knownRegions = (
 				Base,
 				en,
+				"zh-Hant",
 			);
 			mainGroup = 12DCFC0A274942DE40D652B2;
 			minimizedProjectReferenceProxies = 1;
@@ -772,6 +776,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D04A41D163203CC9BF6B9725 /* Assets.xcassets in Resources */,
+				5D931F9369B1949B53D53E47 /* Localizable.xcstrings in Resources */,
 				8AF740CC376D697A5191CDBF /* PrivacyInfo.xcprivacy in Resources */,
 				DE69C2FB8C6857FD839A0721 /* THIRD-PARTY-NOTICES.md in Resources */,
 				E26DF1F6B613E89E0DC70279 /* form-kinds.pdf in Resources */,

@@ -1,0 +1,2510 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (page %lld)" : {
+      "comment" : "File name, without extension, of one page extracted from a PDF: the PDF's name and the page number",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (page %2$lld)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@（第%2$lld頁）"
+          }
+        }
+      }
+    },
+    "%@ (pages %lld–%lld)" : {
+      "comment" : "File name, without extension, of pages extracted from a PDF: the PDF's name, the first and the last page number",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (pages %2$lld–%3$lld)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@（第%2$lld–%3$lld頁）"
+          }
+        }
+      }
+    },
+    "%@ copy" : {
+      "comment" : "File name, without extension, offered for a copy of a document: the document's name, then the word for a copy",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@副本"
+          }
+        }
+      }
+    },
+    "%@ of %@+" : {
+      "comment" : "Which search result is on show, and how many were found when the search stopped at its limit, so there may be more",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of %2$@+"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%1$@個，共%2$@個以上"
+          }
+        }
+      }
+    },
+    "%@ pt" : {
+      "comment" : "A line width in points, shown beside its slider",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pt"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "comment" : "Caption under a page's thumbnail: the page number",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld / %lld" : {
+      "comment" : "Page indicator over the open document: the page being read, then how many pages there are",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "comment" : "Which search result is on show, and how many there are",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%1$lld個，共%2$lld個"
+          }
+        }
+      }
+    },
+    "%lld selected" : {
+      "comment" : "Title of the Organize screen while pages are selected: how many",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選取%lld頁"
+          }
+        }
+      }
+    },
+    "A document needs at least one page." : {
+      "comment" : "Shown when deleting the chosen pages would leave the PDF without a page",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件必須至少有一頁。"
+          }
+        }
+      }
+    },
+    "About this device" : {
+      "comment" : "Heading of the block at the end of the feedback email that says which app version, system and device it was sent from",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於此裝置"
+          }
+        }
+      }
+    },
+    "Add Comment" : {
+      "comment" : "Button in the list of comments that closes it and lets the reader tap where a new comment goes",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入註解"
+          }
+        }
+      }
+    },
+    "Add Markup" : {
+      "comment" : "Name of the change in Undo and Redo: a highlight, drawing, note or shape was added",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入標示"
+          }
+        }
+      }
+    },
+    "Add Signature" : {
+      "comment" : "Name of the change in Undo and Redo: the saved signature was placed on a page",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入簽名"
+          }
+        }
+      }
+    },
+    "Add a comment" : {
+      "comment" : "Placeholder of an empty comment, and shown in the list of comments for a mark with no comment",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入註解"
+          }
+        }
+      }
+    },
+    "Add a note" : {
+      "comment" : "Placeholder in the empty text of a sticky note being written",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入筆記"
+          }
+        }
+      }
+    },
+    "All Marks" : {
+      "comment" : "Filter of the list of comments: every mark, with a comment or not",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有標示"
+          }
+        }
+      }
+    },
+    "App: EditinPDF %@ (%@)" : {
+      "comment" : "Line of the feedback email: the app's version, then its build number in parentheses",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App: EditinPDF %1$@ (%2$@)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App：EditinPDF %1$@（%2$@）"
+          }
+        }
+      }
+    },
+    "Apply" : {
+      "comment" : "Button of the text box format sheet that changes the text box",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "套用"
+          }
+        }
+      }
+    },
+    "Arrow" : {
+      "comment" : "Markup tool that draws an arrow",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "箭頭"
+          }
+        }
+      }
+    },
+    "Background" : {
+      "comment" : "Menu in the text box format bar that picks the box's background colour",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背景"
+          }
+        }
+      }
+    },
+    "Black" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黑色"
+          }
+        }
+      }
+    },
+    "Blue" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "藍色"
+          }
+        }
+      }
+    },
+    "Border" : {
+      "comment" : "Switch in the text box format bar that draws a border round the box",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "邊框"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Button that puts away a prompt or sheet without changing anything: the prompt for a PDF's password (the PDF stays locked), the note editor (the note stays as it was), the sheet of a form field's options (the field stays as it was), the signature pad (the saved signature stays as it was)",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
+    "Change Signature" : {
+      "comment" : "Menu item of the Sign tool that opens the pad to draw the saved signature again",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改簽名"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "comment" : "Title of the menu or sheet where a form field's options are chosen",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "comment" : "Button of the signature pad that wipes what was drawn, to start again",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Button that closes a document that could not be opened",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "comment" : "Label of the colour picker in the markup style picker",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顏色"
+          }
+        }
+      }
+    },
+    "Comments" : {
+      "comment" : "Toolbar button and sheet title for the list of the document's comments and markup",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "註解"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "comment" : "Action that copies the selected text: the item of the menu over a selection, and a toolbar button",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷貝"
+          }
+        }
+      }
+    },
+    "Copy Address" : {
+      "comment" : "Button that copies the feedback email address",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷貝地址"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "comment" : "Button that removes something: the selected pages in Organize (also the button that confirms it), the selected markup on a page, a comment in the list of comments",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除"
+          }
+        }
+      }
+    },
+    "Delete %lld pages?" : {
+      "comment" : "Title of the confirmation before deleting several pages",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要刪除%lld頁嗎？"
+          }
+        }
+      }
+    },
+    "Delete Markup" : {
+      "comment" : "Name of the change in Undo and Redo: markup was removed",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除標示"
+          }
+        }
+      }
+    },
+    "Delete Pages" : {
+      "comment" : "Name of the change in Undo and Redo: pages were removed",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除頁面"
+          }
+        }
+      }
+    },
+    "Delete Signature" : {
+      "comment" : "Menu item of the Sign tool, and the button that confirms it, that forgets the saved signature",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除簽名"
+          }
+        }
+      }
+    },
+    "Delete your saved signature?" : {
+      "comment" : "Title of the confirmation before the saved signature is forgotten",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要刪除已儲存的簽名嗎？"
+          }
+        }
+      }
+    },
+    "Deselect All" : {
+      "comment" : "Organize button that clears the selection of pages",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消全選"
+          }
+        }
+      }
+    },
+    "Device: %@" : {
+      "comment" : "Line of the feedback email: the device's model identifier, e.g. iPhone17,1",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置：%@"
+          }
+        }
+      }
+    },
+    "Discard Changes" : {
+      "comment" : "Destructive button of the question asked when going back to the documents with unsaved changes: closes the document without saving them",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "捨棄變更"
+          }
+        }
+      }
+    },
+    "Document" : {
+      "comment" : "Name used for a PDF that has no file name, in the name of pages extracted from it",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Button that closes a sheet",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "Draw" : {
+      "comment" : "Markup tool for drawing freehand",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繪圖"
+          }
+        }
+      }
+    },
+    "Drawing area for your signature" : {
+      "comment" : "Accessibility label of the area of the signature pad that is drawn on",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簽名繪製區域"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "comment" : "Menu item over the selected note or text box that changes its text",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯"
+          }
+        }
+      }
+    },
+    "Edit Comment" : {
+      "comment" : "Name of the change in Undo and Redo: a mark's comment was written or changed",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯註解"
+          }
+        }
+      }
+    },
+    "Edit Markup" : {
+      "comment" : "Name of the change in Undo and Redo: markup's text or color was changed",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯標示"
+          }
+        }
+      }
+    },
+    "Edited" : {
+      "comment" : "Shown under the document's name while it has changes that are not saved yet",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已編輯"
+          }
+        }
+      }
+    },
+    "EditinPDF closed before the changes to “%@” were saved." : {
+      "comment" : "Message of the question asked when a document opens with unsaved changes kept from before: the app stopped before they were saved; the document's name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditinPDF在儲存「%@」的變更之前已關閉。"
+          }
+        }
+      }
+    },
+    "EditinPDF feedback (%@, build %@)" : {
+      "comment" : "Subject of the feedback email: the app's version, then its build number",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditinPDF feedback (%1$@, build %2$@)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditinPDF意見回饋（%1$@，組建%2$@）"
+          }
+        }
+      }
+    },
+    "Email Your Feedback" : {
+      "comment" : "Title of the alert shown when the device has no mail app set up to write the feedback email",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以電子郵件傳送意見"
+          }
+        }
+      }
+    },
+    "End of selection" : {
+      "comment" : "Accessibility label of the handle at the end of the selected text",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取範圍的結尾"
+          }
+        }
+      }
+    },
+    "End search" : {
+      "comment" : "Button that clears the search and its highlights",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束搜尋"
+          }
+        }
+      }
+    },
+    "Enter Password" : {
+      "comment" : "Button on the screen of a locked PDF that brings back the prompt for its password",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入密碼"
+          }
+        }
+      }
+    },
+    "Eraser" : {
+      "comment" : "Markup tool that deletes annotations",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橡皮擦"
+          }
+        }
+      }
+    },
+    "Extract Pages" : {
+      "comment" : "Organize button that saves or shares the selected pages as a new PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擷取頁面"
+          }
+        }
+      }
+    },
+    "Fill" : {
+      "comment" : "Switch in the markup style picker that fills a rectangle or oval",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "填滿"
+          }
+        }
+      }
+    },
+    "Fill Form" : {
+      "comment" : "Name of the change in Undo and Redo: a form field was filled in",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "填寫表單"
+          }
+        }
+      }
+    },
+    "Font Size: %@ pt" : {
+      "comment" : "Font size stepper in the markup style picker, with the size in points",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "字體大小：%@ pt"
+          }
+        }
+      }
+    },
+    "Format" : {
+      "comment" : "Menu item over the selected text box that changes its text size, colours and border",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "格式"
+          }
+        }
+      }
+    },
+    "Format Text Box" : {
+      "comment" : "Title of the controls that change a text box's size, colours and border; also the name of that change in Undo and Redo",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字框格式"
+          }
+        }
+      }
+    },
+    "Gray" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "灰色"
+          }
+        }
+      }
+    },
+    "Green" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "綠色"
+          }
+        }
+      }
+    },
+    "Highlight" : {
+      "comment" : "Markup tool and menu item that highlights text",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢光標示"
+          }
+        }
+      }
+    },
+    "Insert Blank Page" : {
+      "comment" : "Name of the change in Undo and Redo: an empty page was added\nOrganize button that adds an empty page",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入空白頁"
+          }
+        }
+      }
+    },
+    "Insert Pages" : {
+      "comment" : "Name of the change in Undo and Redo: pages from another PDF were added",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入頁面"
+          }
+        }
+      }
+    },
+    "Insert from File…" : {
+      "comment" : "Organize button that opens the file picker to add pages from another PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從檔案插入⋯"
+          }
+        }
+      }
+    },
+    "Larger Text" : {
+      "comment" : "Button in the text box format bar that makes the text larger",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大文字"
+          }
+        }
+      }
+    },
+    "Licenses" : {
+      "comment" : "More menu item and screen title: the licenses and credits of the open-source work inside the app",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授權條款"
+          }
+        }
+      }
+    },
+    "Line" : {
+      "comment" : "Markup tool that draws a straight line",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "線條"
+          }
+        }
+      }
+    },
+    "Line Width" : {
+      "comment" : "Label of the line width slider in the markup style picker",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "線條粗細"
+          }
+        }
+      }
+    },
+    "Markup" : {
+      "comment" : "Toolbar button that shows or hides the markup tools",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標示"
+          }
+        }
+      }
+    },
+    "More Colors…" : {
+      "comment" : "Item of the text colour menu that opens a colour picker with every colour",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多顏色⋯"
+          }
+        }
+      }
+    },
+    "Move Markup" : {
+      "comment" : "Name of the change in Undo and Redo: markup was moved",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動標示"
+          }
+        }
+      }
+    },
+    "Move Pages" : {
+      "comment" : "Name of the change in Undo and Redo: pages were reordered",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動頁面"
+          }
+        }
+      }
+    },
+    "Next match" : {
+      "comment" : "Button that moves to the next search result",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一個結果"
+          }
+        }
+      }
+    },
+    "No Background" : {
+      "comment" : "Item of the text box background menu: the box has no background",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無背景"
+          }
+        }
+      }
+    },
+    "No comments yet" : {
+      "comment" : "Shown in the list of comments when the document has no comments or markup",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無註解"
+          }
+        }
+      }
+    },
+    "No mail app is set up here. Send your feedback to %@ from any email app." : {
+      "comment" : "Message of the alert shown when no mail app could write the feedback email: the address to write to",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置尚未設定郵件App。請使用任何電子郵件App將意見傳送至%@。"
+          }
+        }
+      }
+    },
+    "No matches found" : {
+      "comment" : "Shown when the search words are not in the document",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到符合的結果"
+          }
+        }
+      }
+    },
+    "Note" : {
+      "comment" : "Markup tool that adds a sticky note",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筆記"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "comment" : "Button that puts an alert away",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
+          }
+        }
+      }
+    },
+    "Orange" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橙色"
+          }
+        }
+      }
+    },
+    "Organize Pages" : {
+      "comment" : "Toolbar button and screen title for reordering, turning, deleting and adding pages",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整理頁面"
+          }
+        }
+      }
+    },
+    "Other…" : {
+      "comment" : "Menu item of a form's drop-down list that lets the reader type a value of their own",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他⋯"
+          }
+        }
+      }
+    },
+    "Oval" : {
+      "comment" : "Markup tool that draws an oval",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橢圓形"
+          }
+        }
+      }
+    },
+    "Page %lld" : {
+      "comment" : "Accessibility label of one page's thumbnail\nOver a search result's text: the page it is on",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld頁"
+          }
+        }
+      }
+    },
+    "Page %lld: %@" : {
+      "comment" : "Accessibility label of one search result: its page number, then the text around the match",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld: %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%1$lld頁：%2$@"
+          }
+        }
+      }
+    },
+    "Password" : {
+      "comment" : "Placeholder of the field a PDF's password is typed in",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼"
+          }
+        }
+      }
+    },
+    "Password Required" : {
+      "comment" : "Title of the prompt that asks for a PDF's password, and of the screen of a locked PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要密碼"
+          }
+        }
+      }
+    },
+    "Previous match" : {
+      "comment" : "Button that moves to the previous search result",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上一個結果"
+          }
+        }
+      }
+    },
+    "Purple" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紫色"
+          }
+        }
+      }
+    },
+    "Rectangle" : {
+      "comment" : "Markup tool that draws a rectangle",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "矩形"
+          }
+        }
+      }
+    },
+    "Red" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紅色"
+          }
+        }
+      }
+    },
+    "Redo" : {
+      "comment" : "Toolbar button that makes again the change last taken back",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重做"
+          }
+        }
+      }
+    },
+    "Redo %@" : {
+      "comment" : "Edit menu item that makes again the change last taken back; the name of the change follows, such as Add Markup",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重做%@"
+          }
+        }
+      }
+    },
+    "Remove Highlight" : {
+      "comment" : "Menu item over selected highlighted text that takes the highlight off it; also the name of that change in Undo and Redo",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除螢光標示"
+          }
+        }
+      }
+    },
+    "Remove Strikethrough" : {
+      "comment" : "Menu item over selected struck-through text that takes the strikethrough off it; also the name of that change in Undo and Redo",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除刪除線"
+          }
+        }
+      }
+    },
+    "Remove Underline" : {
+      "comment" : "Menu item over selected underlined text that takes the underline off it; also the name of that change in Undo and Redo",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除底線"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "comment" : "Button that brings back the unsaved changes kept when the app stopped, as changes still to be saved",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回復"
+          }
+        }
+      }
+    },
+    "Restore unsaved changes?" : {
+      "comment" : "Title of the question asked when a document opens and changes made to it earlier, never saved, were kept when the app stopped",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要回復未儲存的變更嗎？"
+          }
+        }
+      }
+    },
+    "Rotate Left" : {
+      "comment" : "Organize button that turns the selected pages a quarter turn anticlockwise",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向左旋轉"
+          }
+        }
+      }
+    },
+    "Rotate Pages" : {
+      "comment" : "Name of the change in Undo and Redo: pages were turned",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旋轉頁面"
+          }
+        }
+      }
+    },
+    "Rotate Right" : {
+      "comment" : "Organize button that turns the selected pages a quarter turn clockwise",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向右旋轉"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "comment" : "Button that keeps what was written or drawn: the note editor's (the note's text), the signature pad's (the signature drawn, for placing on pages)",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存"
+          }
+        }
+      }
+    },
+    "Save As…" : {
+      "comment" : "More menu item, and a button of the question asked when going back to the documents with unsaved changes: saves the document with its changes as a copy, in a folder and under a name the reader chooses, and leaves the original file as it was",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存為⋯"
+          }
+        }
+      }
+    },
+    "Save changes to “%@”?" : {
+      "comment" : "Title of the question asked when going back to the documents with unsaved changes: the document's name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要儲存對「%@」所作的變更嗎？"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "comment" : "Placeholder of the field the search words are typed in\nToolbar button and sheet title for searching the text of the document",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋"
+          }
+        }
+      }
+    },
+    "Select" : {
+      "comment" : "Markup tool that selects existing annotations",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取"
+          }
+        }
+      }
+    },
+    "Select All" : {
+      "comment" : "Organize button that selects every page",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全選"
+          }
+        }
+      }
+    },
+    "Select less text to mark at once." : {
+      "comment" : "Shown when the selected text has too many lines for one highlight, underline or strikethrough",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取的文字太多，無法一次標示。請減少選取的文字。"
+          }
+        }
+      }
+    },
+    "Send Feedback" : {
+      "comment" : "More menu item: writes an email with feedback about the app to its makers",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送意見回饋"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "comment" : "Name of the filter of the list of comments, for VoiceOver",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示"
+          }
+        }
+      }
+    },
+    "Show on Page" : {
+      "comment" : "Button beside a comment in the list of comments: brings its mark into view and selects it",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在頁面上顯示"
+          }
+        }
+      }
+    },
+    "Showing the first %@ matches" : {
+      "comment" : "Under a full list of search results: only the first ones are shown",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只顯示首%@個符合的結果"
+          }
+        }
+      }
+    },
+    "Sign" : {
+      "comment" : "Markup tool that places the reader's saved signature on the page",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簽名"
+          }
+        }
+      }
+    },
+    "Sign here" : {
+      "comment" : "Hint under the line the signature is drawn on, in the signature pad",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此簽名"
+          }
+        }
+      }
+    },
+    "Signature Options" : {
+      "comment" : "Markup palette button, while Sign is picked, that opens the menu to change or delete the saved signature",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簽名選項"
+          }
+        }
+      }
+    },
+    "Signatures already placed stay on their pages." : {
+      "comment" : "Message of the confirmation before the saved signature is forgotten: the ones placed on pages are not removed",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已加入頁面的簽名會保留。"
+          }
+        }
+      }
+    },
+    "Smaller Text" : {
+      "comment" : "Button in the text box format bar that makes the text smaller",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縮小文字"
+          }
+        }
+      }
+    },
+    "Some of your latest changes could not be added, so no copy was made. Check the page, then try again." : {
+      "comment" : "Message of the alert when Save As made no copy because strokes or typed text waiting to be added to the document were refused",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分最新的變更無法加入，因此未製作副本。請檢查頁面，然後再試一次。"
+          }
+        }
+      }
+    },
+    "Some of your latest changes could not be added, so nothing was saved. Check the page, then try again." : {
+      "comment" : "Message of the alert when Save wrote nothing because strokes or typed text waiting to be added to the document were refused",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分最新的變更無法加入，因此未儲存任何內容。請檢查頁面，然後再試一次。"
+          }
+        }
+      }
+    },
+    "Start of selection" : {
+      "comment" : "Accessibility label of the handle at the start of the selected text",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取範圍的開頭"
+          }
+        }
+      }
+    },
+    "Strikethrough" : {
+      "comment" : "Markup tool and menu item that strikes text through",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除線"
+          }
+        }
+      }
+    },
+    "Style" : {
+      "comment" : "Markup palette button that opens the current tool's colour and size",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "樣式"
+          }
+        }
+      }
+    },
+    "System: %@" : {
+      "comment" : "Line of the feedback email: the operating system and its version, e.g. iOS 27.0",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統：%@"
+          }
+        }
+      }
+    },
+    "Tap a field to fill it in." : {
+      "comment" : "Hint shown once when a PDF with a form opens",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下欄位即可填寫。"
+          }
+        }
+      }
+    },
+    "Tap where the comment goes" : {
+      "comment" : "Hint over the page after Add Comment: the next tap places a comment there",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下要加入註解的位置"
+          }
+        }
+      }
+    },
+    "Text Box" : {
+      "comment" : "Markup tool that adds a box of typed text",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字框"
+          }
+        }
+      }
+    },
+    "Text Color" : {
+      "comment" : "Menu in the text box format bar that picks the colour of the text",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字顏色"
+          }
+        }
+      }
+    },
+    "Text Size" : {
+      "comment" : "Name of a text box's text size in the format bar, for VoiceOver",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字大小"
+          }
+        }
+      }
+    },
+    "Text boxes can't be added to turned pages yet." : {
+      "comment" : "Under the markup tools when the current page is rotated: the Text Box tool is unavailable there",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前尚無法在已旋轉的頁面上加入文字框。"
+          }
+        }
+      }
+    },
+    "That PDF doesn't allow its pages to be copied." : {
+      "comment" : "Shown when the PDF to take pages from does not allow copying its pages",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該PDF不允許拷貝其頁面。"
+          }
+        }
+      }
+    },
+    "That PDF is password-protected. Remove its password and try again." : {
+      "comment" : "Shown when the PDF to take pages from needs a password",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該PDF受密碼保護。請移除密碼，然後再試一次。"
+          }
+        }
+      }
+    },
+    "That change could not be made." : {
+      "comment" : "Title of the alert shown when a change to the PDF was refused or failed",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法進行該變更。"
+          }
+        }
+      }
+    },
+    "That file could not be opened." : {
+      "comment" : "Shown when the chosen file could not be read at all",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法打開該檔案。"
+          }
+        }
+      }
+    },
+    "That file could not be read as a PDF." : {
+      "comment" : "Shown when the file to take pages from is not a readable PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法將該檔案讀取為PDF。"
+          }
+        }
+      }
+    },
+    "That file is too large to insert (over 500 MB)." : {
+      "comment" : "Shown when the PDF chosen to take pages from is larger than 500 megabytes",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該檔案太大，無法插入（超過500 MB）。"
+          }
+        }
+      }
+    },
+    "The changes could not be saved." : {
+      "comment" : "Reason shown when the edits to a PDF could not be written to its file",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存變更。"
+          }
+        }
+      }
+    },
+    "The copy could not be saved." : {
+      "comment" : "Title of the alert shown when Save As made no copy",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存副本。"
+          }
+        }
+      }
+    },
+    "The document changed. Try again." : {
+      "comment" : "Shown when a change was made for an older state of the PDF and was refused",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件已有所更改。請再試一次。"
+          }
+        }
+      }
+    },
+    "The document could not be saved." : {
+      "comment" : "Title of the alert shown when Save could not write the changes to the PDF's file",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存文件。"
+          }
+        }
+      }
+    },
+    "The extracted pages are not password-protected." : {
+      "comment" : "Shown under the Extract button for a password-protected PDF: the new PDF has no password",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擷取的頁面不受密碼保護。"
+          }
+        }
+      }
+    },
+    "The list of licenses could not be opened." : {
+      "comment" : "Shown on the Licenses screen when the bundled list of licenses is missing or cannot be read",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法打開授權條款列表。"
+          }
+        }
+      }
+    },
+    "The unsaved changes could not be restored." : {
+      "comment" : "Title of the alert shown when the unsaved changes kept when the app stopped could not be opened",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法回復未儲存的變更。"
+          }
+        }
+      }
+    },
+    "They could not be opened, and were discarded. The document is as it was last saved." : {
+      "comment" : "Message of the alert shown when the unsaved changes kept when the app stopped could not be opened",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這些變更無法打開，因此已捨棄。文件維持上次儲存時的內容。"
+          }
+        }
+      }
+    },
+    "This document doesn't allow changing its pages." : {
+      "comment" : "Shown in Organize when the PDF's settings do not allow changing its pages",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件不允許更改頁面。"
+          }
+        }
+      }
+    },
+    "This document doesn't allow filling in its form." : {
+      "comment" : "Shown when a form field is tapped in a PDF whose security settings or format forbid filling in its form",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件不允許填寫表單。"
+          }
+        }
+      }
+    },
+    "This document doesn't allow markup." : {
+      "comment" : "Under the markup tools when the document forbids annotations",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件不允許加入標示。"
+          }
+        }
+      }
+    },
+    "This document doesn't allow that change." : {
+      "comment" : "Shown when the PDF's security settings or format do not allow the change",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件不允許該變更。"
+          }
+        }
+      }
+    },
+    "This document is protected. Enter the password to open it." : {
+      "comment" : "Explanation in the prompt that asks for a PDF's password, and on the screen of a locked PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件受密碼保護。請輸入密碼來打開文件。"
+          }
+        }
+      }
+    },
+    "This file could not be opened." : {
+      "comment" : "Title of the message shown when a PDF cannot be read",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法打開此檔案。"
+          }
+        }
+      }
+    },
+    "This form is too large to show in full. Some fields or choices may be missing." : {
+      "comment" : "Shown once when a PDF's form has more fields, more options in a list, or more places a field is shown, than the app can show",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此表單太大，無法完整顯示。部分欄位或選項可能沒有顯示。"
+          }
+        }
+      }
+    },
+    "This mark has replies, so only the whole mark can be removed." : {
+      "comment" : "Shown when the reader takes a highlight, underline or strikethrough off part of its text, and the mark has replies: only selecting all of it, or deleting it, removes it",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此標示有回覆，因此只能移除整個標示。"
+          }
+        }
+      }
+    },
+    "This signed document is damaged. Changing it would break its signatures." : {
+      "comment" : "Shown in place of the markup, organize and form refusals for a digitally signed PDF whose file is damaged: saving any change would rewrite the file and break its signatures",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這份已簽名的文件已損毀。更改文件會令其簽名失效。"
+          }
+        }
+      }
+    },
+    "This signed document is damaged. Saving its changes, even in a copy, would break its signatures." : {
+      "comment" : "Message of the alert when Save As is refused for a digitally signed PDF whose file is damaged: writing its changes would break the signatures",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這份已簽名的文件已損毀。儲存變更會令其簽名失效，即使是儲存為副本也一樣。"
+          }
+        }
+      }
+    },
+    "This text box can only change color and border here." : {
+      "comment" : "In the text box format sheet: this box keeps its text size and background, only its color and border can change",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文字框在這裡只能更改顏色和邊框。"
+          }
+        }
+      }
+    },
+    "Thumbnails" : {
+      "comment" : "Toolbar button and sheet title for the grid of small pictures of the pages",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縮覽圖"
+          }
+        }
+      }
+    },
+    "Try again, or choose another place to save it." : {
+      "comment" : "Message of the alert when Save As could not make or write the copy",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請再試一次，或選擇其他儲存位置。"
+          }
+        }
+      }
+    },
+    "Underline" : {
+      "comment" : "Markup tool and menu item that underlines text",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "底線"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "comment" : "Toolbar button that takes back the last change to the PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還原"
+          }
+        }
+      }
+    },
+    "Undo %@" : {
+      "comment" : "Edit menu item that takes back the last change to the PDF; the name of the change follows, such as Add Markup",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還原%@"
+          }
+        }
+      }
+    },
+    "Unlock" : {
+      "comment" : "Button that tries the password typed for a protected PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖"
+          }
+        }
+      }
+    },
+    "Unsaved changes from an earlier version of this file were kept" : {
+      "comment" : "Title of the question asked when a document opens and changes made to an earlier version of its file, never saved, were kept when the app stopped",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保留此檔案較早版本的未儲存變更"
+          }
+        }
+      }
+    },
+    "With Comments" : {
+      "comment" : "Filter of the list of comments: only the marks that have a comment",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有註解"
+          }
+        }
+      }
+    },
+    "Wrong password" : {
+      "comment" : "Shown under the password field when the password typed does not open the PDF",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼不正確"
+          }
+        }
+      }
+    },
+    "Yellow" : {
+      "comment" : "Colour swatch name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黃色"
+          }
+        }
+      }
+    },
+    "You can undo this." : {
+      "comment" : "Message of the confirmation before deleting several pages",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你可以還原此動作。"
+          }
+        }
+      }
+    },
+    "Your Signature" : {
+      "comment" : "Title of the sheet where the reader draws the signature that the Sign tool places",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的簽名"
+          }
+        }
+      }
+    },
+    "Your changes are still here. Try again, or use Save As… to save them somewhere else." : {
+      "comment" : "Message of the alert when Save could not write the PDF's file; the changes are still in the open document",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的變更仍然保留。請再試一次，或使用「儲存為⋯」儲存到其他位置。"
+          }
+        }
+      }
+    },
+    "Your changes will be lost if you don't save them." : {
+      "comment" : "Message of the question asked when going back to the documents with unsaved changes",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若不儲存，你所作的變更將會遺失。"
+          }
+        }
+      }
+    },
+    "Your drawing wasn't added because its page was moved or turned meanwhile. Draw it again." : {
+      "comment" : "Shown when strokes drawn on a page could not be added because the page was moved, deleted or rotated while they were being added",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的繪圖未能加入，因為頁面在期間被移動或旋轉。請重新繪製。"
+          }
+        }
+      }
+    },
+    "Your signature could not be deleted." : {
+      "comment" : "Shown when the saved signature could not be removed from the device",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法刪除你的簽名。"
+          }
+        }
+      }
+    },
+    "Your signature could not be saved." : {
+      "comment" : "Shown when the signature drawn in the pad could not be written to the device",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存你的簽名。"
+          }
+        }
+      }
+    },
+    "Your text wasn't added because the page changed meanwhile. It's copied, ready to paste." : {
+      "comment" : "Shown when text typed in a text box could not be added because its page changed; the text was put on the pasteboard",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的文字未能加入，因為頁面在期間有所更改。文字已拷貝，可直接貼上。"
+          }
+        }
+      }
+    },
+    "annotationKind.highlight" : {
+      "comment" : "Highlighted text, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlight"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢光標示"
+          }
+        }
+      }
+    },
+    "annotationKind.ink" : {
+      "comment" : "A freehand drawing, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drawing"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繪圖"
+          }
+        }
+      }
+    },
+    "annotationKind.line" : {
+      "comment" : "A line or an arrow drawn on the page, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "線條"
+          }
+        }
+      }
+    },
+    "annotationKind.note" : {
+      "comment" : "A sticky note, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筆記"
+          }
+        }
+      }
+    },
+    "annotationKind.other" : {
+      "comment" : "Any other kind of annotation, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "註解"
+          }
+        }
+      }
+    },
+    "annotationKind.oval" : {
+      "comment" : "An oval drawn on the page, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oval"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橢圓形"
+          }
+        }
+      }
+    },
+    "annotationKind.rectangle" : {
+      "comment" : "A rectangle drawn on the page, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "矩形"
+          }
+        }
+      }
+    },
+    "annotationKind.squiggly" : {
+      "comment" : "Text with a squiggly underline, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squiggly"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "波浪底線"
+          }
+        }
+      }
+    },
+    "annotationKind.stamp" : {
+      "comment" : "A stamp on the page, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stamp"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印章"
+          }
+        }
+      }
+    },
+    "annotationKind.strikeOut" : {
+      "comment" : "Struck-through text, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strikethrough"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除線"
+          }
+        }
+      }
+    },
+    "annotationKind.textBox" : {
+      "comment" : "A box of typed text on the page, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字"
+          }
+        }
+      }
+    },
+    "annotationKind.underline" : {
+      "comment" : "Underlined text, as named in the list of comments",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underline"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "底線"
+          }
+        }
+      }
+    },
+    "background.blue" : {
+      "comment" : "A text box background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light Blue"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "淺藍色"
+          }
+        }
+      }
+    },
+    "background.green" : {
+      "comment" : "A text box background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light Green"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "淺綠色"
+          }
+        }
+      }
+    },
+    "background.pink" : {
+      "comment" : "A text box background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light Pink"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "淺粉紅色"
+          }
+        }
+      }
+    },
+    "background.white" : {
+      "comment" : "A text box background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "白色"
+          }
+        }
+      }
+    },
+    "background.yellow" : {
+      "comment" : "A text box background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light Yellow"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "淺黃色"
+          }
+        }
+      }
+    },
+    "checked" : {
+      "comment" : "Accessibility value of a form's check box or radio button that is on",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已勾選"
+          }
+        }
+      }
+    },
+    "closeDocument" : {
+      "comment" : "File menu command (Command-W) that closes the document, asking first whether to save its changes",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
+        }
+      }
+    },
+    "comment" : {
+      "comment" : "Menu item over a selected mark that writes its comment, and the title of the sheet the comment is written in",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "註解"
+          }
+        }
+      }
+    },
+    "commentsPage" : {
+      "comment" : "Heading over the comments of one page in the list of comments: the page number",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld頁"
+          }
+        }
+      }
+    },
+    "discardRecovered" : {
+      "comment" : "Button that deletes the unsaved changes kept when the app stopped; the document opens as its file is",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "捨棄"
+          }
+        }
+      }
+    },
+    "doneDrawing" : {
+      "comment" : "Markup palette button that adds the strokes just drawn, or the text just typed in a text box, to the page",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "markOnPage" : {
+      "comment" : "In the list of comments, under a comment: the kind of mark it is on (Highlight, Drawing…) and its page",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ on page %2$lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%2$lld頁的%1$@"
+          }
+        }
+      }
+    },
+    "noteTitle" : {
+      "comment" : "Title of the sheet where a sticky note's text is written or read",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筆記"
+          }
+        }
+      }
+    },
+    "radioButtonLabel" : {
+      "comment" : "Accessibility label of one radio button of a form: the field's name, then the option the button stands for",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，%2$@"
+          }
+        }
+      }
+    },
+    "saveDocument" : {
+      "comment" : "More menu item and keyboard command, and a button of the question asked when going back with unsaved changes: writes the changes to the PDF's own file",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存"
+          }
+        }
+      }
+    },
+    "showOnPageLabel" : {
+      "comment" : "VoiceOver label of the button beside a comment in the list of comments: the comment's text, or its kind and page",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show on Page: %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在頁面上顯示：%@"
+          }
+        }
+      }
+    },
+    "textSizeValue" : {
+      "comment" : "A text box's text size in points, between the Smaller and Larger buttons of the format bar",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pt"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pt"
+          }
+        }
+      }
+    },
+    "unchecked" : {
+      "comment" : "Accessibility value of a form's check box or radio button that is off",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未勾選"
+          }
+        }
+      }
+    },
+    "“%@” has changed since they were made. Save them as a copy, or discard them." : {
+      "comment" : "Message of the question asked when a document opens with unsaved changes kept from an earlier version of its file: the document's name",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作出這些變更後，「%@」已有所更改。你可以將變更儲存為副本，或捨棄變更。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

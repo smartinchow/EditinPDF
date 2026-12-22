@@ -7,6 +7,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use pdfcraft_engine::{DocId, Session};
 
 use crate::annotations::{self, AnnotationDate, AnnotationInfo, AnnotationKind};
+use crate::drawing;
 use crate::edit::{Edit, EditCapabilities, EditOutcome, MAX_STEP_EDITS, SaveMode};
 use crate::forms::{self, FormField};
 use crate::render::{self, RendererPool};
@@ -658,7 +659,7 @@ impl PdfDocument {
                 }
                 field_check(session, id, std::slice::from_ref(&edit))?;
                 let edit = edit.to_engine(open_doc(session, id)?)?;
-                session.apply(id, edit)?;
+                session.apply_then(id, edit, &drawing::redraw)?;
                 Ok(undo_label(session, id))
             },
             Some(base_revision),
@@ -730,7 +731,8 @@ impl PdfDocument {
                     .iter()
                     .map(|edit| edit.to_engine_in_step(doc, &opacities))
                     .collect::<Result<Vec<_>, _>>()?;
-                session.apply(id, pdfcraft_engine::Edit::Batch { label, edits })?;
+                let step = pdfcraft_engine::Edit::Batch { label, edits };
+                session.apply_then(id, step, &drawing::redraw)?;
                 Ok(undo_label(session, id))
             },
             Some(base_revision),

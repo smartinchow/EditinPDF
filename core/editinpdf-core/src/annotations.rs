@@ -438,7 +438,7 @@ impl TextBoxLook {
     /// (gray, RGB or CMYK; none when it has none or one the engine does not read), and the width of
     /// its border: `/BS`'s `/W`, else the third number of `/Border`, else 1 point when either is
     /// there, and none when neither is. A number that is not finite counts as none.
-    fn of(cos: &pdfcraft_cos::Document, d: &Dict) -> Self {
+    pub(crate) fn of(cos: &pdfcraft_cos::Document, d: &Dict) -> Self {
         let (color, font_size) = pdfcraft_annot::appearance::parse_da(d);
         // At most four numbers are read of either array (a colour has at most four, a border's width
         // is its third): a longer one is not resolved element by element.

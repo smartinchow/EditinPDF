@@ -1,0 +1,49 @@
+# PdfCraft's crates/engine with one small patch: see PATCH.md. Only the paths below and the package
+# fields its workspace gave it differ from the upstream manifest.
+[package]
+name = "pdfcraft-engine"
+description = "PdfCraft engine façade: session, documents, command/tool catalogue"
+version = "0.7.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+publish = false
+autotests = false
+
+[dependencies]
+pdfcraft-measure = { path = "../../../upstream/pdfcraft/crates/measure" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff"] }
+pdfcraft-render = { path = "../../../upstream/pdfcraft/crates/render" }
+pdfcraft-cos = { path = "../../../upstream/pdfcraft/crates/cos" }
+pdfcraft-organize = { path = "../../../upstream/pdfcraft/crates/organize" }
+pdfcraft-annot = { path = "../../../upstream/pdfcraft/crates/annot" }
+pdfcraft-forms = { path = "../../../upstream/pdfcraft/crates/forms" }
+pdfcraft-xfa = { path = "../../../upstream/pdfcraft/crates/xfa" }
+pdfcraft-edit = { path = "../../../upstream/pdfcraft/crates/edit" }
+pdfcraft-audit = { path = "../../../upstream/pdfcraft/crates/audit" }
+pdfcraft-redact = { path = "../../../upstream/pdfcraft/crates/redact" }
+pdfcraft-print = { path = "../../../upstream/pdfcraft/crates/print" }
+pdfcraft-xfdf = { path = "../../../upstream/pdfcraft/crates/xfdf" }
+pdfcraft-sign = { path = "../../../upstream/pdfcraft/crates/sign" }
+pdfcraft-optimize = { path = "../../../upstream/pdfcraft/crates/optimize" }
+pdfcraft-a11y = { path = "../../../upstream/pdfcraft/crates/a11y" }
+pdfcraft-ocr = { path = "../../../upstream/pdfcraft/crates/ocr" }
+pdfcraft-js = { path = "../../../upstream/pdfcraft/crates/js" }
+pdfcraft-compare = { path = "../../../upstream/pdfcraft/crates/compare" }
+pdfcraft-preflight = { path = "../../../upstream/pdfcraft/crates/preflight" }
+pdfcraft-export = { path = "../../../upstream/pdfcraft/crates/export" }
+pdfcraft-fonts = { path = "../../../upstream/pdfcraft/crates/fonts" }
+pdfcraft-create = { path = "../../../upstream/pdfcraft/crates/create" }
+pdfcraft-model = { path = "../../../upstream/pdfcraft/crates/model" }
+pdfcraft-geom = { path = "../../../upstream/pdfcraft/crates/geom" }
+thiserror = "2"
+png = "0.18"
+# Already in the graph (url and idna through webbrowser, icu_properties through boa): they show
+# the host of a document's link the way the browser reads it (links::display_host).
+url = "2.5"
+idna = "1.1"
+icu_properties = "2.3"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# Already in the graph through lopdf; used only for the local UTC offset ("today").
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

@@ -1,6 +1,9 @@
 name: EditinPDF
 options:
   bundleIdPrefix: app.editinpdf
+  # The app is written in English and translated in EditinPDF/Localizable.xcstrings. XcodeGen makes every
+  # language in that catalog a known region of the project, so a new one needs nothing here.
+  developmentLanguage: en
   deploymentTarget: { iOS: "17.0" }
   xcodeVersion: "27.0"
 configFiles: { Debug: Config/Base.xcconfig, Release: Config/Base.xcconfig }
@@ -81,4 +84,4 @@ schemes:
   EditinPDF:
     build: { targets: { EditinPDF: all } }
     run: { config: Debug }
-    test: { config: Debug, targets: [EditinPDFTests, EditinPDFUITests] }
+    test: { config: Debug, language: en, targets: [EditinPDFTests, EditinPDFUITests] }

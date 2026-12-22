@@ -1,3 +1,4 @@
+import EditinPDFCore
 import SwiftUI
 
 @main
@@ -5,6 +6,8 @@ struct EditinPDFApp: App {
     /// The File menu's Close (⌘W) goes to Back's question (`AppDelegate`).
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     init() {
+        // Text the engine's standard font has no letters for is drawn with the system's fonts.
+        SystemTextDrawer.install()
         sweepShareFolders(olderThan: 0)
         // Copies Save As left for an exporter the app did not see finish (`CopyFiles`).
         CopyFiles.sweep()
