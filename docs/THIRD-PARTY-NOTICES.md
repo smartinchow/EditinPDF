@@ -1200,7 +1200,7 @@ Used by (77):
 - pdfcraft-create 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
 - pdfcraft-crypt 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
 - pdfcraft-edit 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
-- pdfcraft-engine 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
+- pdfcraft-engine 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors; Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
 - pdfcraft-export 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
 - pdfcraft-filters 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
 - pdfcraft-fonts 0.7.1: Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.

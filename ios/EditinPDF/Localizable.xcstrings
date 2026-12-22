@@ -130,6 +130,17 @@
         }
       }
     },
+    "A PDF of it could not be made. Try again." : {
+      "comment" : "Message of the alert when Share could not make or write the PDF of the document",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法製作其PDF。請再試一次。"
+          }
+        }
+      }
+    },
     "A document needs at least one page." : {
       "comment" : "Shown when deleting the chosen pages would leave the PDF without a page",
       "localizations" : {
@@ -802,6 +813,17 @@
         }
       }
     },
+    "Its security settings don't allow printing." : {
+      "comment" : "Message of the alert when Print is refused because the PDF's author does not allow it to be printed",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件的安全性設定不允許列印。"
+          }
+        }
+      }
+    },
     "Larger Text" : {
       "comment" : "Button in the text box format bar that makes the text larger",
       "localizations" : {
@@ -1072,6 +1094,28 @@
         }
       }
     },
+    "Print" : {
+      "comment" : "More menu item: opens the print sheet for the document as it is now, unsaved changes included",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列印"
+          }
+        }
+      }
+    },
+    "Printing isn't available on this device." : {
+      "comment" : "Message of the alert when the device does not support printing",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置無法列印。"
+          }
+        }
+      }
+    },
     "Purple" : {
       "comment" : "Colour swatch name",
       "localizations" : {
@@ -1303,6 +1347,17 @@
         }
       }
     },
+    "Share" : {
+      "comment" : "More menu item: opens the share sheet with a PDF of the document as it is now, unsaved changes included",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享"
+          }
+        }
+      }
+    },
     "Show" : {
       "comment" : "Name of the filter of the list of comments, for VoiceOver",
       "localizations" : {
@@ -1402,6 +1457,17 @@
         }
       }
     },
+    "Some of your latest changes could not be added, so nothing was printed. Check the page, then try again." : {
+      "comment" : "Message of the alert when Print printed nothing because strokes or typed text waiting to be added to the document were refused",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分最新變更無法加入，因此未列印任何內容。請檢查頁面，然後再試一次。"
+          }
+        }
+      }
+    },
     "Some of your latest changes could not be added, so nothing was saved. Check the page, then try again." : {
       "comment" : "Message of the alert when Save wrote nothing because strokes or typed text waiting to be added to the document were refused",
       "localizations" : {
@@ -1409,6 +1475,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "部分最新的變更無法加入，因此未儲存任何內容。請檢查頁面，然後再試一次。"
+          }
+        }
+      }
+    },
+    "Some of your latest changes could not be added, so nothing was shared. Check the page, then try again." : {
+      "comment" : "Message of the alert when Share shared nothing because strokes or typed text waiting to be added to the document were refused",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分最新變更無法加入，因此未分享任何內容。請檢查頁面，然後再試一次。"
           }
         }
       }
@@ -1622,6 +1699,17 @@
         }
       }
     },
+    "The document could not be printed." : {
+      "comment" : "Title of the alert shown when Print printed nothing",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法列印此文件。"
+          }
+        }
+      }
+    },
     "The document could not be saved." : {
       "comment" : "Title of the alert shown when Save could not write the changes to the PDF's file",
       "localizations" : {
@@ -1629,6 +1717,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法儲存文件。"
+          }
+        }
+      }
+    },
+    "The document could not be shared." : {
+      "comment" : "Title of the alert shown when Share could not make a PDF of the document",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法分享此文件。"
           }
         }
       }
@@ -1651,6 +1750,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法打開授權條款列表。"
+          }
+        }
+      }
+    },
+    "The system couldn't print it. Try again, or share it to print from another app." : {
+      "comment" : "Message of the alert when the system could not read or print the document",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統無法列印此文件。請再試一次，或分享到其他App列印。"
           }
         }
       }

@@ -2,7 +2,7 @@
 
 A free, native iOS app for reading, organizing and annotating PDFs — fully offline, no account, no telemetry.
 
-**Status: 1.0, submitted to the App Store.** The viewer, page organizing, mark-up, form filling and signing
+**Status: 1.0 is on the [App Store](https://apps.apple.com/app/editinpdf/id6824090391); 1.1 is being prepared.** The viewer, page organizing, mark-up, form filling and signing
 work, and the Licenses screen (More menu) lists the open-source work inside the app. Website, privacy policy and
 support: [smartinchow.github.io/EditinPDF](https://smartinchow.github.io/EditinPDF/).
 
