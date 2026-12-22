@@ -39,8 +39,9 @@ struct ExtractedPages: Transferable, Sendable {
     }
 }
 
-/// The folder the files made for sharing are in, one folder to each.
-private var shareRoot: URL {
+/// The folder the files made for sharing are in, one folder to each (extracted pages, and the documents
+/// Share hands over: `SharedCopy`).
+var shareRoot: URL {
     FileManager.default.temporaryDirectory.appendingPathComponent("EditinPDFShare", isDirectory: true)
 }
 

@@ -31,6 +31,10 @@ enum FixtureStaging {
     /// UI test checks that the document closes all the same (`DocumentScreen.close`).
     static let systemCloseDoesNothingArgument = "-systemCloseDoesNothing"
 
+    /// Lets a Debug build count saves and ask for a rating (`ReviewRequest`), to look at by hand. No UI test
+    /// passes it: they never bring the request up.
+    static let allowReviewRequestArgument = "-allowReviewRequest"
+
     enum StagingError: Error {
         /// The name is empty or has a path in it: only the name of a bundled file is accepted.
         case notAFileName(String)

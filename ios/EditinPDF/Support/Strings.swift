@@ -314,6 +314,58 @@ enum Strings {
         String(localized: "Try again, or choose another place to save it.", comment: "Message of the alert when Save As could not make or write the copy")
     }
 
+    // MARK: Share and Print
+
+    /// The More menu's item that shares the document as it is on screen, with its changes.
+    static var share: String {
+        String(localized: "Share", comment: "More menu item: opens the share sheet with a PDF of the document as it is now, unsaved changes included")
+    }
+
+    /// The title of the alert when there was nothing to share.
+    static var shareFailedTitle: String {
+        String(localized: "The document could not be shared.", comment: "Title of the alert shown when Share could not make a PDF of the document")
+    }
+
+    /// Why nothing was shared when something waiting to be added (strokes, typed text) was refused.
+    static var shareWaitingNotAddedMessage: String {
+        String(localized: "Some of your latest changes could not be added, so nothing was shared. Check the page, then try again.", comment: "Message of the alert when Share shared nothing because strokes or typed text waiting to be added to the document were refused")
+    }
+
+    /// What the alert says when the PDF to share could not be made or written for any other reason.
+    static var shareFailedMessage: String {
+        String(localized: "A PDF of it could not be made. Try again.", comment: "Message of the alert when Share could not make or write the PDF of the document")
+    }
+
+    /// The More menu's item that prints the document as it is on screen, with its changes.
+    static var print: String {
+        String(localized: "Print", comment: "More menu item: opens the print sheet for the document as it is now, unsaved changes included")
+    }
+
+    /// The title of the alert when nothing was printed.
+    static var printFailedTitle: String {
+        String(localized: "The document could not be printed.", comment: "Title of the alert shown when Print printed nothing")
+    }
+
+    /// Why nothing was printed when something waiting to be added (strokes, typed text) was refused.
+    static var printWaitingNotAddedMessage: String {
+        String(localized: "Some of your latest changes could not be added, so nothing was printed. Check the page, then try again.", comment: "Message of the alert when Print printed nothing because strokes or typed text waiting to be added to the document were refused")
+    }
+
+    /// Why a document whose security settings forbid printing is not printed.
+    static var printNotAllowedMessage: String {
+        String(localized: "Its security settings don't allow printing.", comment: "Message of the alert when Print is refused because the PDF's author does not allow it to be printed")
+    }
+
+    /// Why nothing is printed on a device that cannot print.
+    static var printUnavailableMessage: String {
+        String(localized: "Printing isn't available on this device.", comment: "Message of the alert when the device does not support printing")
+    }
+
+    /// What the alert says when the system could not print the document for any other reason.
+    static var printFailedMessage: String {
+        String(localized: "The system couldn't print it. Try again, or share it to print from another app.", comment: "Message of the alert when the system could not read or print the document")
+    }
+
     // MARK: Send Feedback
 
     /// The More menu's item that writes an email to the app's makers.

@@ -235,6 +235,19 @@ final class StringsTests: XCTestCase {
         XCTAssertEqual(Strings.copyWaitingNotAddedMessage, "Some of your latest changes could not be added, so no copy was made. Check the page, then try again.")
     }
 
+    func testShareAndPrintWording() {
+        XCTAssertEqual(Strings.share, "Share")
+        XCTAssertEqual(Strings.shareFailedTitle, "The document could not be shared.")
+        XCTAssertEqual(Strings.shareWaitingNotAddedMessage, "Some of your latest changes could not be added, so nothing was shared. Check the page, then try again.")
+        XCTAssertEqual(Strings.shareFailedMessage, "A PDF of it could not be made. Try again.")
+        XCTAssertEqual(Strings.print, "Print")
+        XCTAssertEqual(Strings.printFailedTitle, "The document could not be printed.")
+        XCTAssertEqual(Strings.printWaitingNotAddedMessage, "Some of your latest changes could not be added, so nothing was printed. Check the page, then try again.")
+        XCTAssertEqual(Strings.printNotAllowedMessage, "Its security settings don't allow printing.")
+        XCTAssertEqual(Strings.printUnavailableMessage, "Printing isn't available on this device.")
+        XCTAssertEqual(Strings.printFailedMessage, "The system couldn't print it. Try again, or share it to print from another app.")
+    }
+
     func testSavingWording() {
         XCTAssertEqual(Strings.saveDocument, "Save")
         XCTAssertEqual(Strings.saveAs, "Save As…")

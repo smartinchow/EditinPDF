@@ -26,6 +26,42 @@ enum CopyFailure: Error, Equatable {
     }
 }
 
+/// The alert about a copy that was not saved, shared or printed.
+struct CopyAlert: Equatable {
+    let title: String
+    let message: String
+
+    /// Save As made or wrote no copy.
+    static func saveAs(_ failure: CopyFailure) -> CopyAlert {
+        CopyAlert(title: Strings.copyFailedTitle, message: failure.message)
+    }
+
+    /// Share made no copy to share.
+    static func share(_ failure: CopyFailure) -> CopyAlert {
+        let message = switch failure {
+        case .signed: Strings.copySignedMessage
+        case .waitingNotAdded: Strings.shareWaitingNotAddedMessage
+        case .failed: Strings.shareFailedMessage
+        }
+        return CopyAlert(title: Strings.shareFailedTitle, message: message)
+    }
+
+    /// Print had no bytes to print.
+    static func print(_ failure: CopyFailure) -> CopyAlert {
+        let message = switch failure {
+        case .signed: Strings.copySignedMessage
+        case .waitingNotAdded: Strings.printWaitingNotAddedMessage
+        case .failed: Strings.printFailedMessage
+        }
+        return CopyAlert(title: Strings.printFailedTitle, message: message)
+    }
+
+    /// Print had the bytes, and printed nothing.
+    static func print(_ failure: PrintFailure) -> CopyAlert {
+        CopyAlert(title: Strings.printFailedTitle, message: failure.message)
+    }
+}
+
 extension DocumentModel {
     private static let copyLog = Logger(subsystem: Diagnostics.subsystem, category: "copy")
 
@@ -48,8 +84,8 @@ extension DocumentModel {
         return !(hasPendingEdit || failure.map({ $0.id != failureBefore }) == true)
     }
 
-    /// The bytes of a copy of the document as the reader sees it, for Save As and Save As: what Save
-    /// writes (`PDFFileDocument.savedBytes`: the file as opened with one appended update holding
+    /// The bytes of a copy of the document as the reader sees it, for Save As, Share and Print: what
+    /// Save writes (`PDFFileDocument.savedBytes`: the file as opened with one appended update holding
     /// every change, a password-protected file still protected by its password).
     ///
     /// What waits is added first (`addEverythingWaiting`); when some of it was refused, no copy is made
@@ -173,6 +209,12 @@ struct PresentationAnchor: UIViewRepresentable {
     /// Where the view is kept for the screen to find.
     final class Holder {
         weak var view: UIView?
+
+        /// Whether nothing is presented over the anchor's view: no sheet, alert or menu.
+        @MainActor var isUncovered: Bool {
+            guard let view, let top = topViewController?.viewIfLoaded else { return false }
+            return view.isDescendant(of: top)
+        }
 
         /// The view controller at the top of the anchor's window: the one to present over.
         @MainActor var topViewController: UIViewController? {

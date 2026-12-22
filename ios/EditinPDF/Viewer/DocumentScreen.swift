@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import os
 
@@ -80,13 +81,13 @@ struct DocumentScreen: View {
     @State private var formHintShown = false
     /// Whether the hint about the form is up.
     @State private var showsFormHint = false
-    /// Whether Save As is making its copy, until the exporter is up or it failed: a second tap
-    /// meanwhile does nothing.
+    /// Whether Save As, Share or Print is making its copy (`withCopy`), until its sheet is up or it failed:
+    /// a second tap meanwhile does nothing.
     @State private var makingCopy = false
-    /// The view whose window Save As's exporter is presented from.
+    /// The view whose window Save As's exporter and the share and print sheets are presented from.
     @State private var anchor = PresentationAnchor.Holder()
-    /// Why Save As made or wrote no copy, while the alert that says so is up.
-    @State private var copyFailure: CopyFailure?
+    /// Why Save As, Share or Print did nothing, while the alert that says so is up.
+    @State private var copyAlert: CopyAlert?
     /// Set by Send Feedback; the feedback sender acts on it and clears it (`feedbackSender`).
     @State private var feedbackRequested = false
     /// Whether the Licenses screen is up (the More menu's Licenses).
@@ -307,6 +308,7 @@ struct DocumentScreen: View {
                 saveFailure = failure
                 return
             }
+            countSave(staysOpen: true)
             #if DEBUG
             // For a UI test: the scene's document made to look edited after Save, so that it saves as it
             // closes, as the system would on its own (`FixtureStaging.dirtyAfterSaveArgument`).
@@ -341,6 +343,7 @@ struct DocumentScreen: View {
             if let failure = await model.save() {
                 saveFailure = failure
             } else {
+                countSave(staysOpen: false)
                 close()
             }
         }
@@ -395,13 +398,13 @@ struct DocumentScreen: View {
         let name = Strings.copyName(of: documentName)
         Task {
             guard let bytes = await model.recoveredCopyBytes() else {
-                copyFailure = .failed
+                copyAlert = .saveAs(.failed)
                 return
             }
             let written = await EditQueue.offMain { try CopyFiles.write(bytes, named: name) }
             guard case .success(let file) = written, let presenter = anchor.topViewController else {
                 if case .success(let file) = written { CopyFiles.remove(file) }
-                copyFailure = .failed
+                copyAlert = .saveAs(.failed)
                 return
             }
             CopyExporter.present(file, over: presenter) { saved in
@@ -476,9 +479,9 @@ struct DocumentScreen: View {
         )
     }
 
-    /// Whether the alert about a copy that was not saved is up: once no alert about a change refused is.
+    /// Whether the alert about a copy that was not saved, shared or printed is up: once no alert about a change refused is.
     private var showsCopyFailure: Binding<Bool> {
-        Binding(get: { copyFailure != nil && model.failure == nil }, set: { isShown in if !isShown { copyFailure = nil } })
+        Binding(get: { copyAlert != nil && model.failure == nil }, set: { isShown in if !isShown { copyAlert = nil } })
     }
 
     /// The engine's explanation of why the document could not be opened, if it gave one.
@@ -555,13 +558,14 @@ struct DocumentScreen: View {
                 } message: { failure in
                     if !failure.message.isEmpty { Text(failure.message) }
                 }
-                // Save As's exporter is presented from this view's window (`saveCopy`). Success needs no
+                // Save As's exporter, and the share and print sheets, are presented from this view's
+                // window (`saveCopy`, `share`, `printDocument`). Success needs no
                 // word of ours (the exporter going is enough); a failure says so, after the alert about a
                 // change refused, when there is one.
                 .background(PresentationAnchor(holder: anchor))
-                .alert(Strings.copyFailedTitle, isPresented: showsCopyFailure, presenting: copyFailure) { _ in
-                } message: { failure in
-                    Text(failure.message)
+                .alert(copyAlert?.title ?? "", isPresented: showsCopyFailure, presenting: copyAlert) { _ in
+                } message: { alert in
+                    Text(alert.message)
                 }
                 // Send Feedback: Mail's composer, prefilled with the app's version and the device, and
                 // nothing of the document; or a mailto: link; or the address to copy.
@@ -751,7 +755,7 @@ struct DocumentScreen: View {
     /// iPhone simulator). iOS can also move trailing items into its More menu, and not leading ones.
     /// On a compact width the bar is short of room: Comments, Thumbnails and Organize Pages are in the
     /// bar's own menu of further actions there, listed with their titles. On a regular one all are shown.
-    /// Save, Save As, Send Feedback and Licenses are in that menu at every width.
+    /// Save, Save As, Share, Print, Send Feedback and Licenses are in that menu at every width.
     @ToolbarContentBuilder private var toolbarItems: some ToolbarContent {
         if horizontalSizeClass == .compact {
             ToolbarItemGroup(placement: .primaryAction) {
@@ -767,6 +771,8 @@ struct DocumentScreen: View {
                 thumbnailsButton
                 organizeButton
                 saveCopyButton
+                shareButton
+                printButton
                 feedbackButton
                 licensesButton
             }
@@ -785,6 +791,8 @@ struct DocumentScreen: View {
             ToolbarItemGroup(placement: .secondaryAction) {
                 if model.savingMode != .automatic { saveButton }
                 saveCopyButton
+                shareButton
+                printButton
                 feedbackButton
                 licensesButton
             }
@@ -928,6 +936,24 @@ struct DocumentScreen: View {
         .accessibilityIdentifier("saveCopyButton")
     }
 
+    /// Shares a PDF of the document, with its changes (`share`).
+    private var shareButton: some View {
+        Button(action: share) {
+            Label(Strings.share, systemImage: "square.and.arrow.up")
+        }
+        .disabled(model.pageCount == 0 || makingCopy)
+        .accessibilityIdentifier("shareButton")
+    }
+
+    /// Prints the document, with its changes (`printDocument`).
+    private var printButton: some View {
+        Button(action: printDocument) {
+            Label(Strings.print, systemImage: "printer")
+        }
+        .disabled(model.pageCount == 0 || makingCopy)
+        .accessibilityIdentifier("printButton")
+    }
+
     /// Opens the Licenses screen: the licenses and credits of the work inside the app.
     private var licensesButton: some View {
         Button {
@@ -948,36 +974,42 @@ struct DocumentScreen: View {
         .accessibilityIdentifier("sendFeedbackButton")
     }
 
-    /// Makes the copy's bytes (`DocumentModel.copyBytes`: what waits is added first, and the changes on
-    /// their way are waited for), writes them in a folder of the app's own (`CopyFiles`), off the main
-    /// actor, and puts up the system's exporter for the file (`CopyExporter`), named as the document and
-    /// " copy". The folder goes once the exporter is done, saved or cancelled. A copy that cannot be made
-    /// says why, and no exporter comes up. Nothing stays set that would hold back the next tap: the
-    /// exporter is modal while it is up. As the question Back asks's Save As (`closingOnceSaved`), the
-    /// document closes once the copy is saved, its file as it was; cancelled, it stays open.
-    private func saveCopy(closingOnceSaved: Bool = false) {
+    /// The document's bytes as the reader sees it (`DocumentModel.copyBytes`: what waits is added first, and
+    /// the changes on their way are waited for), given to `use`; when they cannot be made, the alert
+    /// `alert` gives says why. One at a time for Save As, Share and Print (`makingCopy`), until `use`
+    /// returns: nothing stays set that would hold back the next tap, for what `use` puts up is modal.
+    private func withCopy(failing alert: @escaping (CopyFailure) -> CopyAlert, use: @escaping @MainActor (Data) async -> Void) {
         guard !makingCopy else { return }
         makingCopy = true
-        let name = Strings.copyName(of: documentName)
         Task {
             defer { makingCopy = false }
-            let bytes: Data
             switch await model.copyBytes() {
-            case .success(let made): bytes = made
-            case .failure(let failure):
-                copyFailure = failure
-                return
+            case .success(let bytes): await use(bytes)
+            case .failure(let failure): copyAlert = alert(failure)
             }
+        }
+    }
+
+    /// Writes the copy's bytes in a folder of the app's own (`CopyFiles`), off the main actor, and puts up
+    /// the system's exporter for the file (`CopyExporter`), named as the document and " copy". The folder
+    /// goes once the exporter is done, saved or cancelled. A copy that cannot be made says why, and no
+    /// exporter comes up. As the question Back asks's Save As (`closingOnceSaved`), the document closes
+    /// once the copy is saved, its file as it was; cancelled, it stays open.
+    private func saveCopy(closingOnceSaved: Bool = false) {
+        let name = Strings.copyName(of: documentName)
+        withCopy(failing: CopyAlert.saveAs) { bytes in
             let written = await EditQueue.offMain { try CopyFiles.write(bytes, named: name) }
             switch written {
             case .success(let file):
                 guard let presenter = anchor.topViewController else {
                     CopyFiles.remove(file)
-                    copyFailure = .failed
+                    copyAlert = .saveAs(.failed)
                     return
                 }
                 CopyExporter.present(file, over: presenter) { saved in
-                    guard closingOnceSaved, saved else { return }
+                    guard saved else { return }
+                    countSave(staysOpen: !closingOnceSaved)
+                    guard closingOnceSaved else { return }
                     model.copyWasSaved()
                     // The exporter is told the copy was saved before it has gone, and a document whose
                     // window still presents it does not close (the iPad's full-screen exporter): closed
@@ -992,9 +1024,97 @@ struct DocumentScreen: View {
             case .failure(let error):
                 // Nothing of the document in the readable log.
                 Self.log.error("writing a copy failed: \(String(describing: error), privacy: .private)")
-                copyFailure = .failed
+                copyAlert = .saveAs(.failed)
             }
         }
+    }
+
+    /// Shares a PDF of the document as it is on screen, under its own name, through the system's share
+    /// sheet: the bytes Save As would write, put in a file for the sheet (`SharedCopy`). The document stays
+    /// as it was, its changes unsaved, and its file is not written. A protected document's PDF keeps its
+    /// password.
+    private func share() {
+        let name = documentName
+        withCopy(failing: CopyAlert.share) { bytes in
+            let written = await EditQueue.offMain { try SharedCopy.write(bytes, named: name) }
+            switch written {
+            case .success(let file):
+                guard let presenter = anchor.topViewController else {
+                    SharedCopy.finished(with: file, shared: false)
+                    copyAlert = .share(.failed)
+                    return
+                }
+                ShareSheet.present(file, over: presenter, from: moreButton, fallback: moreButtonPlace(in: presenter.view))
+            case .failure(let error):
+                // Nothing of the document in the readable log.
+                Self.log.error("writing a copy to share failed: \(String(describing: error), privacy: .private)")
+                copyAlert = .share(.failed)
+            }
+        }
+    }
+
+    /// Prints the document as it is on screen, marks and filled fields included, through the system's print
+    /// sheet: the bytes Save As would write, or, for a protected document, its pages (`PrintJob`). Nothing
+    /// is saved. One that cannot be printed, or whose security settings forbid it, says so.
+    private func printDocument() {
+        guard UIPrintInteractionController.isPrintingAvailable else {
+            copyAlert = .print(.unavailable)
+            return
+        }
+        withCopy(failing: { CopyAlert.print($0) }) { bytes in
+            switch PrintJob.make(from: bytes, password: model.openedWithPassword) {
+            case .success(let job):
+                guard let view = anchor.topViewController?.view else {
+                    copyAlert = .print(PrintFailure.failed)
+                    return
+                }
+                PrintSheet.present(job, named: documentName, from: moreButtonPlace(in: view), in: view) {
+                    copyAlert = .print(PrintFailure.failed)
+                }
+            case .failure(let failure):
+                copyAlert = .print(failure)
+            }
+        }
+    }
+
+    /// The bar's More button, for a popover to point at; nil when the bar does not say which it is.
+    private var moreButton: (any UIPopoverPresentationControllerSourceItem)? {
+        host.controller?.navigationItem.overflowPresentationSource
+    }
+
+    /// Where the More button is in `view`: or, when the bar does not say, the top trailing corner of the
+    /// safe area, where the bar ends.
+    private func moreButtonPlace(in view: UIView) -> CGRect {
+        if let place = moreButton?.frame(in: view), !place.isNull, !place.isEmpty { return place }
+        let area = view.bounds.inset(by: view.safeAreaInsets)
+        let x = view.effectiveUserInterfaceLayoutDirection == .rightToLeft ? area.minX + 24 : area.maxX - 24
+        return CGRect(x: x, y: area.minY, width: 1, height: 1)
+    }
+
+    // MARK: Asking for a rating
+
+    /// Save or Save As went well: counted (`ReviewRequest`), and, once that is due and the document stays
+    /// open, the system is asked to ask for a rating. A moment later, and only if nothing else is going on
+    /// then (`isQuiet`): otherwise a later save asks. Never when the document closes after the save.
+    private func countSave(staysOpen: Bool) {
+        guard let request = ReviewRequest.forThisApp() else { return }
+        request.countSave()
+        guard staysOpen, request.isDue else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard request.isDue, isQuiet, let scene = anchor.view?.window?.windowScene else { return }
+            request.markAsked()
+            AppStore.requestReview(in: scene)
+        }
+    }
+
+    /// Whether the reader is only reading: the screen is in front with nothing over it, the document is not
+    /// closing, no tool is picked, nothing is typed in, and nothing is unsaved or being made.
+    private var isQuiet: Bool {
+        guard let window = anchor.view?.window, window.isKeyWindow,
+              window.windowScene?.activationState == .foregroundActive, anchor.isUncovered else { return false }
+        return !hasGone && !model.isClosing && !goingBack && !makingCopy && model.tool == nil
+            && !model.needsSave && !model.isSaving && !model.isApplying && FrontDocument.textBeingTyped() == nil
     }
 
     /// The store of page pictures, made the first time it is needed and kept: the same pictures for
@@ -1096,11 +1216,16 @@ final class FrontDocument: NSObject {
     /// The field being typed in outside the pages: the first responder, when it takes text and is in
     /// no page scroll view. Nil when there is none.
     static func fieldBeingTyped() -> UIResponder? {
-        FirstResponder.found = nil
-        UIApplication.shared.sendAction(#selector(UIResponder.editinPDFReportFirstResponder), to: nil, from: nil, for: nil)
-        guard let responder = FirstResponder.found, responder is UITextInput else { return nil }
+        guard let responder = textBeingTyped() else { return nil }
         if let view = responder as? UIView, isOnThePages(view) { return nil }
         return responder
+    }
+
+    /// What is being typed in, on the pages or outside them: the first responder, when it takes text.
+    static func textBeingTyped() -> UIResponder? {
+        FirstResponder.found = nil
+        UIApplication.shared.sendAction(#selector(UIResponder.editinPDFReportFirstResponder), to: nil, from: nil, for: nil)
+        return FirstResponder.found.flatMap { $0 is UITextInput ? $0 : nil }
     }
 
     /// The Edit menu's Undo: the field's, while one outside the pages is typed in; otherwise the
