@@ -353,7 +353,7 @@ final class SavingSmokeTests: XCTestCase {
     /// Whether Save is offered: in the toolbar, or in its More menu (which is put away again).
     private func saveIsOffered(in app: XCUIApplication) -> Bool {
         if app.buttons["saveButton"].waitForExistence(timeout: 2) { return true }
-        let more = app.buttons["OverflowBarButtonItem"]
+        let more = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH 'OverflowBarButtonItem'")).firstMatch
         guard more.waitForExistence(timeout: 3) else { return false }
         more.tap()
         let item = app.buttons.matching(NSPredicate(format: "label == 'Save'")).firstMatch

@@ -98,7 +98,7 @@ final class ViewerSmokeTests: XCTestCase {
         expect(app.staticTexts["pageIndicator"], toRead: "1 / 3", within: 10)
         // Looked for in the whole app, not the navigation bar: on the iPhone Duo (iOS 27.1) the bar's
         // buttons stand in a column at the side of the screen.
-        let more = app.buttons["OverflowBarButtonItem"]
+        let more = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH 'OverflowBarButtonItem'")).firstMatch
         guard more.waitForExistence(timeout: 2) else {
             XCTAssertTrue(app.buttons["searchButton"].exists, "no More menu, and no Search button either")
             XCTAssertTrue(app.buttons["thumbnailsButton"].exists)

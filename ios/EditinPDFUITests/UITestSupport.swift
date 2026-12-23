@@ -27,6 +27,10 @@ extension XCTestCase {
     /// Opens `file` from the app's folder under "On My iPhone". The browser comes up wherever it was
     /// left, so this works from whichever level shows: Browse, then the location, then the folder.
     func openFromBrowser(_ file: String, in app: XCUIApplication) {
+        if Self.browserCannotOpenTheAppsFolder {
+            openByItsAddress(file, in: app)
+            return
+        }
         let cell = app.cells[browserIdentifier(of: file)]
         let location = app.cells.matching(NSPredicate(format: "identifier BEGINSWITH 'DOC.sidebar.item.On My'")).firstMatch
         let folder = app.cells.matching(NSPredicate(format: "label BEGINSWITH 'EditinPDF'")).firstMatch
@@ -76,6 +80,35 @@ extension XCTestCase {
         }
     }
 
+    /// On the iOS 27.2 simulator the document browser shows an app's own folder empty (see
+    /// scripts/pick-simulator.sh), so a document is opened there as another app would open it.
+    static var browserCannotOpenTheAppsFolder: Bool {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        return version.majorVersion == 27 && version.minorVersion == 2
+    }
+
+    /// Opens `file` in the app's Documents folder by its address, once the app has put it there: the file
+    /// written last, when an earlier install of the app left one too. (A simulator's apps share the Mac's
+    /// file system with the test runner.)
+    private func openByItsAddress(_ file: String, in app: XCUIApplication) {
+        let shared = ProcessInfo.processInfo.environment["SIMULATOR_SHARED_RESOURCES_DIRECTORY"] ?? ""
+        let containers = URL(fileURLWithPath: shared).appendingPathComponent("Containers/Data/Application")
+        func written(_ url: URL) -> Date? {
+            try? FileManager.default.attributesOfItem(atPath: url.path)[.modificationDate] as? Date
+        }
+        for _ in 0..<20 {
+            let folders = (try? FileManager.default.contentsOfDirectory(at: containers, includingPropertiesForKeys: nil)) ?? []
+            let files = folders.map { $0.appendingPathComponent("Documents/\(file)") }.filter { written($0) != nil }
+            if let newest = files.max(by: { written($0)! < written($1)! }) {
+                sleep(1)
+                app.open(newest)
+                return
+            }
+            usleep(500_000)
+        }
+        XCTFail("\(file) is in no app's Documents folder")
+    }
+
     /// Taps the navigation bar's back button, back to the documents: the system's own, whose action the
     /// app takes over to ask first when there are unsaved changes.
     func tapBack(in app: XCUIApplication) {
@@ -118,7 +151,7 @@ extension XCTestCase {
             button.tap()
             return true
         }
-        let more = app.buttons["OverflowBarButtonItem"]
+        let more = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH 'OverflowBarButtonItem'")).firstMatch
         guard more.exists else { return false }
         more.tap()
         let item = app.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch

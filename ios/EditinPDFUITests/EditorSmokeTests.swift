@@ -405,6 +405,19 @@ final class EditorSmokeTests: XCTestCase {
         XCTAssertFalse(editor.exists)
     }
 
+    /// Text the engine's own font has no letters for is drawn where it was typed, not as "?".
+    func testTypingChineseInATextBox() throws {
+        let app = launchAndOpen("sample.pdf")
+        expect(app.staticTexts["pageIndicator"], toRead: "1 / 3", within: 10)
+        XCTAssertTrue(tapToolbarButton("markupButton", titled: "Markup", in: app), "no Markup button")
+        let textBox = app.buttons["tool-textBox"]
+        XCTAssertTrue(textBox.waitForEnabled(timeout: 5))
+        textBox.tap()
+        let at = pagePoint(CGPoint(x: 100, y: 150), pageWidth: 612, in: app)
+        try typeTextBox("你好\n世界", at: at, endingAt: awayFromTheBox(in: app), in: app)
+        attach(app, "textbox-chinese")
+    }
+
     /// The format bar over the keyboard: a box typed in, made two sizes larger and red there, is added
     /// so; Select's Format over it opens the sheet with those values, and Cancel leaves it.
     func testTextBoxFormatBarThenFormatFromTheMenu() throws {
