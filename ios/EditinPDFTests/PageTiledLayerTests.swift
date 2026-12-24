@@ -83,6 +83,32 @@ final class PageTiledLayerTests: XCTestCase {
         XCTAssertEqual(layer.generation, 1)
     }
 
+    /// Core Animation can drop a tile of a page nothing has changed on and ask for it again: it comes back
+    /// at once, not fading in over a quarter of a second.
+    func testTilesDoNotFadeIn() {
+        XCTAssertEqual(PageTiledLayer.fadeDuration(), 0)
+    }
+
+    /// Behind a page is white paper of its place, for the moment a tile is missing: it comes and goes with
+    /// the page.
+    func testWhitePaperIsBehindThePage() throws {
+        let model = DocumentModel(bytes: PageScrollViewControllerTests.letterPages(2))
+        let document = try XCTUnwrap(model.document())
+        let column = UIView(frame: CGRect(x: 0, y: 0, width: 300, height: 900))
+        for page in 0..<2 {
+            let view = PageView(page: page, document: document, pointSize: CGSize(width: 612, height: 792))
+            view.frame = CGRect(x: 0, y: CGFloat(page) * 400, width: 300, height: 388)
+            column.insertSubview(view, at: 0)
+            let at = try XCTUnwrap(column.subviews.firstIndex(of: view))
+            let paper = try XCTUnwrap(at > 0 ? column.subviews[at - 1] : nil, "nothing behind page \(page)")
+            XCTAssertEqual(paper.backgroundColor, .white)
+            XCTAssertEqual(paper.frame, view.frame)
+            XCTAssertFalse(paper.isUserInteractionEnabled)
+        }
+        for view in column.subviews where view is PageView { view.removeFromSuperview() }
+        XCTAssertTrue(column.subviews.isEmpty, "paper stayed without its page")
+    }
+
     /// The page view's redraw moves its layer's generation on.
     func testRedrawingAPageViewInvalidatesItsTiles() throws {
         let model = DocumentModel(bytes: PageScrollViewControllerTests.letterPages(1))

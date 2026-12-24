@@ -39,7 +39,7 @@ final class PageScrollViewControllerTests: XCTestCase {
         // 3180 ... 3980 shows pages 6 and 7; the views of pages 0 to 3 are gone.
         controller.scrollView.contentOffset = CGPoint(x: 0, y: 3_180)
         XCTAssertEqual(controller.loadedPages, [4, 5, 6, 7, 8, 9])
-        XCTAssertEqual(controller.contentView.subviews.count, 6)
+        XCTAssertEqual(controller.contentView.subviews.count { $0 is PageView }, 6)
     }
 
     func testAPageViewThatScrollsAwayIsReleased() {

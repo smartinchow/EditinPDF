@@ -104,6 +104,13 @@ final class ViewerSmokeTests: XCTestCase {
             XCTAssertTrue(app.buttons["thumbnailsButton"].exists)
             return
         }
+        // An iPad's bar can have room for Search and not for the last of the menu's own items (Print, say).
+        if app.buttons["searchButton"].exists {
+            XCTAssertTrue(app.buttons["thumbnailsButton"].exists, "Search is on the bar, and Thumbnails is not")
+            more.tap()
+            XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@", "Print")).firstMatch.waitForExistence(timeout: 5), "the More menu has no Print")
+            return
+        }
         more.tap()
         // The menu's items are SwiftUI's own copies of the buttons, without their identifiers: found by title.
         let search = app.buttons.matching(NSPredicate(format: "label == %@", "Search")).firstMatch
@@ -304,7 +311,11 @@ final class ViewerSmokeTests: XCTestCase {
 
         alert.buttons.firstMatch.tap()
         // Back at the document browser, where the file is listed.
-        XCTAssertTrue(app.cells[browserIdentifier(of: "garbage.pdf")].waitForExistence(timeout: 10), "the document browser did not come back")
+        if Self.browserCannotOpenTheAppsFolder {
+            XCTAssertTrue(alert.waitForNonExistence(timeout: 10), "Close left the alert up")
+        } else {
+            XCTAssertTrue(app.cells[browserIdentifier(of: "garbage.pdf")].waitForExistence(timeout: 10), "the document browser did not come back")
+        }
         XCTAssertEqual(app.state, .runningForeground)
         XCTAssertFalse(app.alerts.firstMatch.exists)
         XCTAssertFalse(app.staticTexts["pageIndicator"].exists)

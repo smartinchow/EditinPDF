@@ -62,7 +62,7 @@ final class PageView: UIView {
     /// Draws the page again, after a change to the document. Core Animation throws every tile away
     /// and draws them anew, which would show blank paper meanwhile, so a picture of the page as it
     /// was covers it (under the overlay) for `redrawCoverDuration`, by when the new tiles are mostly
-    /// there and fading in.
+    /// there.
     func redraw() {
         redrawCover?.removeFromSuperview()
         if let cover = snapshotView(afterScreenUpdates: false) {
@@ -86,6 +86,24 @@ final class PageView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         overlay.frame = bounds
+    }
+
+    /// White, of the page's place, just behind it. The system can drop a tile of a page nothing has changed
+    /// on, and ask for it again: until it is drawn, a tiled layer shows what is behind it there, not its own
+    /// background, which was the gray around the pages.
+    private let paper: UIView = {
+        let paper = UIView()
+        paper.backgroundColor = .white
+        paper.isUserInteractionEnabled = false
+        return paper
+    }()
+
+    /// The paper comes and goes with the page, whose frame is set before it is added and never changes.
+    override func didMoveToSuperview() {
+        super.didMoveToSuperview()
+        guard let superview else { return paper.removeFromSuperview() }
+        paper.frame = frame
+        superview.insertSubview(paper, belowSubview: self)
     }
 
     override func didMoveToWindow() {
@@ -179,6 +197,10 @@ final class PageTiledLayer: CATiledLayer {
 
     /// What the layer draws; nothing until `attach(_:)`.
     var source: Source? { sourceLock.withLock { $0 } }
+
+    /// A tile shows as soon as it is drawn. The quarter of a second a tiled layer fades one in over by
+    /// default made a tile the system had dropped, and asked for again, blink as the reader drew.
+    override class func fadeDuration() -> CFTimeInterval { 0 }
 
     /// Gives the layer what to draw. Only the first call counts: a layer draws one page.
     func attach(_ source: Source) {

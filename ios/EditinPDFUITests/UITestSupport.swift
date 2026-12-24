@@ -87,26 +87,35 @@ extension XCTestCase {
         return version.majorVersion == 27 && version.minorVersion == 2
     }
 
-    /// Opens `file` in the app's Documents folder by its address, once the app has put it there: the file
-    /// written last, when an earlier install of the app left one too. (A simulator's apps share the Mac's
-    /// file system with the test runner.)
+    /// Opens `file` by its address, once it is there: in the app's Documents folder, or in "On My iPad" itself,
+    /// where the iPad's exporter puts a copy. The file written last, when there are several. (A simulator's
+    /// apps share the Mac's file system with the test runner.)
+    ///
+    /// `XCUIApplication.open` launches the app again: without the arguments that stage the sample, which
+    /// would put it back over what was saved. So a document opened again in the same run of the app is not
+    /// what is tested here; a simulator whose browser works does that. (`XCUIDevice.system.open` is no way
+    /// round it: it gives a PDF to Preview, which keeps a copy.)
     private func openByItsAddress(_ file: String, in app: XCUIApplication) {
-        let shared = ProcessInfo.processInfo.environment["SIMULATOR_SHARED_RESOURCES_DIRECTORY"] ?? ""
-        let containers = URL(fileURLWithPath: shared).appendingPathComponent("Containers/Data/Application")
+        let shared = URL(fileURLWithPath: ProcessInfo.processInfo.environment["SIMULATOR_SHARED_RESOURCES_DIRECTORY"] ?? "")
         func written(_ url: URL) -> Date? {
             try? FileManager.default.attributesOfItem(atPath: url.path)[.modificationDate] as? Date
         }
-        for _ in 0..<20 {
-            let folders = (try? FileManager.default.contentsOfDirectory(at: containers, includingPropertiesForKeys: nil)) ?? []
-            let files = folders.map { $0.appendingPathComponent("Documents/\(file)") }.filter { written($0) != nil }
-            if let newest = files.max(by: { written($0)! < written($1)! }) {
-                sleep(1)
-                app.open(newest)
-                return
+        func files() -> [URL] {
+            [("Containers/Data/Application", "Documents"), ("Containers/Shared/AppGroup", "File Provider Storage")].flatMap { root, folder in
+                ((try? FileManager.default.contentsOfDirectory(at: shared.appendingPathComponent(root), includingPropertiesForKeys: nil)) ?? [])
+                    .map { $0.appendingPathComponent("\(folder)/\(file)") }.filter { written($0) != nil }
             }
-            usleep(500_000)
         }
-        XCTFail("\(file) is in no app's Documents folder")
+        for _ in 0..<20 where files().isEmpty { usleep(500_000) }
+        guard let newest = files().max(by: { written($0)! < written($1)! }) else {
+            XCTFail("\(file) is in none of the folders the app saves to")
+            return
+        }
+        sleep(1)
+        for flag in ["-openFixture", "-fixtureName"] {
+            if let at = app.launchArguments.firstIndex(of: flag) { app.launchArguments.removeSubrange(at...(at + 1)) }
+        }
+        app.open(newest)
     }
 
     /// Taps the navigation bar's back button, back to the documents: the system's own, whose action the

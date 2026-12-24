@@ -166,6 +166,25 @@ final class EditorSmokeTests: XCTestCase {
         return try XCTUnwrap(UIImage(cgImage: cropped).pngData())
     }
 
+    /// Whether two pictures (`pixels`) look the same: no colour of any pixel differs by more than 16 of 255.
+    /// The glass over the page tints it by a few when a sheet has just gone; a highlight changes it by far more.
+    private func looksAlike(_ a: Data, _ b: Data) -> Bool {
+        func colors(_ data: Data) -> [UInt8]? {
+            guard let image = UIImage(data: data)?.cgImage else { return nil }
+            var bytes = [UInt8](repeating: 0, count: image.width * image.height * 4)
+            let drawn = bytes.withUnsafeMutableBytes { buffer -> Bool in
+                guard let context = CGContext(data: buffer.baseAddress, width: image.width, height: image.height, bitsPerComponent: 8,
+                                              bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return false }
+                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                return true
+            }
+            return drawn ? bytes : nil
+        }
+        guard let first = colors(a), let second = colors(b), first.count == second.count else { return false }
+        return zip(first, second).allSatisfy { abs(Int($0) - Int($1)) <= 16 }
+    }
+
     /// On a page turned by `/Rotate 90` the line runs down the page: a drag down it marks it there.
     func testDraggingDownTheTextOfATurnedPageMarksIt() {
         let app = launchAndOpen("rotated.pdf")
@@ -717,7 +736,7 @@ final class EditorSmokeTests: XCTestCase {
         selectTheWord(offering: throughTheMenu ? "Remove \(kind)" : "Copy")
         attach(app, "toggle-\(tool)-selected-again")
         if throughTheMenu { app.menuItems["Remove \(kind)"].tap() } else { button.tap() }
-        let unmarked = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in (try? self.pixels(of: around, in: app)) == before }, object: nil)
+        let unmarked = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in (try? self.pixels(of: around, in: app)).map { self.looksAlike($0, before) } == true }, object: nil)
         XCTAssertEqual(XCTWaiter().wait(for: [unmarked], timeout: 5), .completed, "the \(tool) still shows on the page")
         attach(app, "toggle-\(tool)-removed")
         XCTAssertTrue(tapToolbarButton("commentsButton", titled: "Comments", in: app), "no Comments button")
@@ -725,8 +744,15 @@ final class EditorSmokeTests: XCTestCase {
         XCTAssertEqual(rows.count, 0)
         app.buttons["commentsDoneButton"].tap()
         XCTAssertTrue(tapToolbarButton("undoButton", titled: "Undo", in: app), "no Undo button")
-        let back = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in (try? self.pixels(of: around, in: app)) == marked }, object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [back], timeout: 5), .completed, "Undo did not put the \(tool) back")
+        let back = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in (try? self.pixels(of: around, in: app)).map { self.looksAlike($0, marked) } == true }, object: nil)
+        let restored = XCTWaiter().wait(for: [back], timeout: 5)
+        for (name, picture) in [("marked", marked), ("after-undo", try pixels(of: around, in: app))] {
+            let shot = XCTAttachment(data: picture, uniformTypeIdentifier: "public.png")
+            shot.name = "toggle-\(tool)-\(name)"
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+        XCTAssertEqual(restored, .completed, "Undo did not put the \(tool) back")
     }
 
     /// A highlight dragged across "Page one" is listed in Comments, one row under its page; Done puts
