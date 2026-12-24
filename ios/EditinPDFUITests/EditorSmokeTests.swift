@@ -166,6 +166,21 @@ final class EditorSmokeTests: XCTestCase {
         return try XCTUnwrap(UIImage(cgImage: cropped).pngData())
     }
 
+    /// The pixels of `rect` once they have stopped changing: a picture can be taken in the instant one of the
+    /// page's tiles, dropped by the system, is being drawn again, and shows blank paper there. Three alike in
+    /// a row, a quarter of a second apart, ten seconds at most.
+    private func settledPixels(of rect: CGRect, in app: XCUIApplication) throws -> Data {
+        var last = try pixels(of: rect, in: app)
+        var alike = 1
+        for _ in 0..<40 where alike < 3 {
+            usleep(250_000)
+            let next = try pixels(of: rect, in: app)
+            alike = looksAlike(next, last) ? alike + 1 : 1
+            last = next
+        }
+        return last
+    }
+
     /// Whether two pictures (`pixels`) look the same: no colour of any pixel differs by more than 16 of 255.
     /// The glass over the page tints it by a few when a sheet has just gone; a highlight changes it by far more.
     private func looksAlike(_ a: Data, _ b: Data) -> Bool {
@@ -711,7 +726,7 @@ final class EditorSmokeTests: XCTestCase {
         let line = textLine(in: app, page: app.scrollViews["pageScrollView"].firstMatch)
         let around = CGRect(x: line.start.screenPoint.x - 10, y: line.start.screenPoint.y - 14,
                             width: line.end.screenPoint.x - line.start.screenPoint.x + 20, height: 28)
-        let before = try pixels(of: around, in: app)
+        let before = try settledPixels(of: around, in: app)
         let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'commentRow-'"))
         /// Selects the word under Select; the menu comes up over it, offering `item`.
         func selectTheWord(offering item: String) {
@@ -724,7 +739,7 @@ final class EditorSmokeTests: XCTestCase {
         if throughTheMenu { app.menuItems[kind].tap() } else { button.tap() }
         XCTAssertTrue(undo.waitForEnabled(timeout: 5), "\(tool) marked nothing")
         sleep(1)
-        let marked = try pixels(of: around, in: app)
+        let marked = try settledPixels(of: around, in: app)
         XCTAssertNotEqual(marked, before, "the \(tool) does not show on the page")
         XCTAssertTrue(tapToolbarButton("commentsButton", titled: "Comments", in: app), "no Comments button")
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5), "the \(tool) is not listed")
