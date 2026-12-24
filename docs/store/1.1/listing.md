@@ -1,4 +1,4 @@
-# App Store listing for 1.1 (draft: nothing here has been sent to Apple)
+# App Store listing for 1.1 (submitted 2026-12-25)
 
 ## English
 
